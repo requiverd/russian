@@ -865,6 +865,160 @@
     .acc-timer-badge.warning .timer-val {
       color: #ef4444;
     }
+
+    /* ---------------- INTRO STARTUP WARNING MODAL ---------------- */
+    .app-wrapper {
+      transition: filter 0.4s ease, transform 0.4s ease;
+    }
+
+    .app-wrapper.blurred {
+      filter: blur(10px);
+      transform: scale(0.98);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .intro-modal-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(5, 5, 10, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      z-index: 999998;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .intro-modal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .intro-modal-card {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.92);
+      width: 88%;
+      max-width: 390px;
+      background: rgba(18, 18, 24, 0.94);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 26px 22px 22px;
+      box-sizing: border-box;
+      z-index: 999999;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 87, 34, 0.12);
+      text-align: left;
+    }
+
+    .intro-modal-card.show {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .intro-modal-bubble {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 179, 0, 0.12);
+      border: 1px solid rgba(255, 179, 0, 0.32);
+      padding: 5px 13px 5px 9px;
+      border-radius: 9999px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 12px rgba(255, 179, 0, 0.08);
+    }
+
+    .intro-modal-icon {
+      width: 17px;
+      height: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffd60a;
+      flex-shrink: 0;
+    }
+
+    .intro-modal-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .intro-modal-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ffe899;
+      letter-spacing: 0.1px;
+      line-height: 1;
+    }
+
+    .intro-modal-text {
+      font-size: 15.5px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: #cacedb;
+      margin: 0 0 22px;
+      text-align: left;
+    }
+
+    .intro-modal-text b,
+    .intro-modal-text strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .intro-modal-btn {
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 14px;
+      padding: 16px;
+      width: 100%;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-sizing: border-box;
+      letter-spacing: -0.2px;
+      text-align: center;
+      border: none;
+      display: block;
+    }
+
+    .intro-modal-btn:not(.disabled) {
+      background: linear-gradient(135deg, #ff5722 0%, #ff7043 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 20px rgba(255, 87, 34, 0.45);
+      cursor: pointer;
+    }
+
+    .intro-modal-btn:not(.disabled):hover {
+      background: linear-gradient(135deg, #ff6a38 0%, #ff7f54 100%);
+      box-shadow: 0 6px 24px rgba(255, 87, 34, 0.55);
+    }
+
+    .intro-modal-btn.disabled {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #7a7a8c;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .intro-timer-red {
+      color: #ff5722;
+      font-weight: 800;
+      margin-left: 2px;
+    }
+
+    .intro-modal-btn:active:not(.disabled) {
+      transform: scale(0.97);
+    }
   </style>
 </head>
 
@@ -905,7 +1059,7 @@
       </div>
       <div class="modal-title">Время iCloud истекло</div>
       <div class="modal-text">
-        Время iCloud истекло. Получите новые данные для входа кнопкой ниже.
+        Время iCloud истекло. Получите новые данные для входа кнопкой ниже .
       </div>
       <button class="modal-btn" onclick="requestNewAccount()">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -914,6 +1068,23 @@
         <span>Получить новые данные</span>
       </button>
     </div>
+  </div>
+
+  <!-- INTRO STARTUP WARNING MODAL -->
+  <div class="intro-modal-overlay" id="introOverlay"></div>
+  <div class="intro-modal-card" id="introSheet">
+    <div class="intro-modal-bubble">
+      <div class="intro-modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </div>
+      <span class="intro-modal-title">Предупреждение</span>
+    </div>
+    <div class="intro-modal-text">Смена региона работает только через системное приложение <b>"Настройки"</b>. Не пытайтесь ввести данные в <b>App Store</b>!</div>
+    <button class="intro-modal-btn disabled" id="introSheetBtn">Ожидание <span class="intro-timer-red">(5)</span></button>
   </div>
 
   <!-- MAIN APP -->
@@ -1565,6 +1736,50 @@
         tg.close();
       }
     }
+
+    // ---------------- INTRO STARTUP WARNING MODAL ----------------
+    function initIntroModal() {
+      const modal = document.getElementById('introSheet');
+      const overlay = document.getElementById('introOverlay');
+      const content = document.querySelector('.app-wrapper');
+      const btn = document.getElementById('introSheetBtn');
+
+      if (!modal || !overlay || !btn) return;
+
+      setTimeout(() => {
+        modal.classList.add('show');
+        overlay.classList.add('show');
+        if (content) content.classList.add('blurred');
+        document.body.style.overflow = 'hidden';
+      }, 350);
+
+      let timeLeft = 5;
+      const timer = setInterval(() => {
+        timeLeft--;
+        if (timeLeft > 0) {
+          btn.innerHTML = `Ожидание <span class="intro-timer-red">(${timeLeft})</span>`;
+        } else {
+          clearInterval(timer);
+          btn.innerText = "Я понял, продолжить";
+          btn.classList.remove('disabled');
+
+          btn.onclick = () => {
+            modal.classList.remove('show');
+            overlay.classList.remove('show');
+            if (content) content.classList.remove('blurred');
+            document.body.style.overflow = '';
+
+            try {
+              if (window.Telegram?.WebApp?.HapticFeedback) {
+                window.Telegram.WebApp.HapticFeedback.notificationOccurred('success');
+              }
+            } catch (e) {}
+          };
+        }
+      }, 1000);
+    }
+
+    window.addEventListener('load', initIntroModal);
   </script>
 </body>
 
