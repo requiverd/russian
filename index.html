@@ -891,171 +891,9 @@
       gap: 7px;
     }
 
-    /* ---------------- INTRO STARTUP WARNING MODAL ---------------- */
-    .bottom-bar.hidden {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(24px);
-    }
-
-    .app-wrapper {
-      transition: filter 0.4s ease, transform 0.4s ease;
-    }
-
-    .app-wrapper.blurred {
-      filter: blur(10px);
-      transform: scale(0.98);
-      pointer-events: none;
-      user-select: none;
-    }
-
-    .intro-modal-overlay {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(5, 5, 10, 0.78);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      z-index: 999998;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.35s ease;
-    }
-
-    .intro-modal-overlay.show {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .intro-modal-card {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%) scale(0.92);
-      width: 88%;
-      max-width: 390px;
-      background: rgba(18, 18, 24, 0.94);
-      backdrop-filter: blur(28px);
-      -webkit-backdrop-filter: blur(28px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 24px;
-      padding: 26px 22px 22px;
-      box-sizing: border-box;
-      z-index: 999999;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 87, 34, 0.12);
-      text-align: left;
-    }
-
-    .intro-modal-card.show {
-      transform: translate(-50%, -50%) scale(1);
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .intro-modal-bubble {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: rgba(255, 179, 0, 0.12);
-      border: 1px solid rgba(255, 179, 0, 0.32);
-      padding: 5px 13px 5px 9px;
-      border-radius: 9999px;
-      margin-bottom: 15px;
-      box-shadow: 0 2px 12px rgba(255, 179, 0, 0.08);
-    }
-
-    .intro-modal-icon {
-      width: 17px;
-      height: 17px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: #ffd60a;
-      flex-shrink: 0;
-    }
-
-    .intro-modal-icon svg {
-      width: 17px;
-      height: 17px;
-    }
-
-    .intro-modal-title {
-      font-size: 13.5px;
-      font-weight: 600;
-      color: #ffe899;
-      letter-spacing: 0.1px;
-      line-height: 1;
-    }
-
-    .intro-modal-text {
-      font-size: 15.5px;
-      font-weight: 400;
-      line-height: 1.5;
-      color: #cacedb;
-      margin: 0 0 22px;
-      text-align: left;
-    }
-
-    .intro-modal-text b,
-    .intro-modal-text strong {
-      color: #ffffff;
-      font-weight: 700;
-    }
-
-    .intro-modal-btn {
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 700;
-      border-radius: 14px;
-      padding: 16px;
-      width: 100%;
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-      box-sizing: border-box;
-      letter-spacing: -0.2px;
-      text-align: center;
-      border: none;
-      display: block;
-    }
-
-    .intro-modal-btn:not(.disabled) {
-      background: linear-gradient(135deg, #ff5722 0%, #ff7043 100%);
-      color: #ffffff;
-      box-shadow: 0 4px 20px rgba(255, 87, 34, 0.45);
-      cursor: pointer;
-    }
-
-    .intro-modal-btn:not(.disabled):hover {
-      background: linear-gradient(135deg, #ff6a38 0%, #ff7f54 100%);
-      box-shadow: 0 6px 24px rgba(255, 87, 34, 0.55);
-    }
-
-    .intro-modal-btn.disabled {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      color: #7a7a8c;
-      box-shadow: none;
-      cursor: not-allowed;
-    }
-
-    .intro-timer-red {
-      color: #ff5722;
-      font-weight: 800;
-      margin-left: 2px;
-    }
-
-    .intro-modal-btn:active:not(.disabled) {
-      transform: scale(0.97);
-    }
-
     /* ---------------- ACCESS BLOCKED SCREEN & GATE ---------------- */
     body.access-gate-pending .app-wrapper,
-    body.access-gate-pending .bottom-bar,
-    body.access-gate-pending .intro-modal-overlay,
-    body.access-gate-pending .intro-modal-card {
+    body.access-gate-pending .bottom-bar {
       visibility: hidden !important;
       pointer-events: none !important;
     }
@@ -1147,23 +985,6 @@
     </div>
   </div>
 
-  <!-- INTRO STARTUP WARNING MODAL -->
-  <div class="intro-modal-overlay" id="introOverlay"></div>
-  <div class="intro-modal-card" id="introSheet">
-    <div class="intro-modal-bubble">
-      <div class="intro-modal-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
-          <line x1="12" y1="9" x2="12" y2="13"></line>
-          <line x1="12" y1="17" x2="12.01" y2="17"></line>
-        </svg>
-      </div>
-      <span class="intro-modal-title">Предупреждение</span>
-    </div>
-    <div class="intro-modal-text">Смена региона работает только через системное приложение <b>"Настройки"</b>. Не пытайтесь ввести данные в <b>App Store</b>!</div>
-    <button class="intro-modal-btn disabled" id="introSheetBtn">Ожидание <span class="intro-timer-red">(5)</span></button>
-  </div>
-
   <div class="app-wrapper">
     <!-- Top Header Navigation -->
     <header class="header-bar">
@@ -1202,16 +1023,16 @@
       <h1 class="hero-title">Заработок на <span>TikTok</span></h1>
       <p class="hero-desc">
         В США TikTok платит авторам до <b>$1.20 за 1 000 просмотров</b> по программе Creator Rewards.
-        Мы даём прогретые американские аккаунты, готовые видео и выводим заработанное на карты РФ и USDT!
+        Мы даём прогретые американские аккаунты, доступ к топовым нейросетям, пошагово обучаем созданию нейро-роликов и выводим заработанное на карты РФ и USDT!
       </p>
       <div class="hero-chips">
         <div class="chip">
-          <span class="chip-icon">🎬</span>
-          <span>Видео уже готовы</span>
+          <span class="chip-icon">🤖</span>
+          <span>Доступ к нейросетям</span>
         </div>
         <div class="chip">
-          <span class="chip-icon">📱</span>
-          <span>Нужен только телефон</span>
+          <span class="chip-icon">🎓</span>
+          <span>Пошаговое обучение</span>
         </div>
         <div class="chip">
           <span class="chip-icon">💳</span>
@@ -1219,7 +1040,7 @@
         </div>
         <div class="chip">
           <span class="chip-icon">⏱</span>
-          <span>15 минут времени в день</span>
+          <span>20–30 минут времени в день</span>
         </div>
       </div>
     </div>
@@ -1252,9 +1073,8 @@
       <div class="step-item">
         <div class="step-num">1</div>
         <div class="step-body">
-          <h6>Скачать Американский TikTok</h6>
-          <p>Мы дадим понятную видеоинструкцию на 2 минуты. Легко ставится на любой телефон (Android или iPhone) без
-            сложных настроек.</p>
+          <h6>Установить Американский TikTok</h6>
+          <p>Мы дадим понятную пошаговую инструкцию на 2 минуты. Легко ставится на ваш iPhone без сложных настроек.</p>
         </div>
       </div>
 
@@ -1270,9 +1090,8 @@
       <div class="step-item">
         <div class="step-num">3</div>
         <div class="step-body">
-          <h6>Скачать готовое видео из бота</h6>
-          <p>Каждый день бот выдает пачку свежих роликов. Нажимаете одну кнопку — видео уже у вас в телефоне с
-            субтитрами и звуком.</p>
+          <h6>Создать нейро-ролик по обучению</h6>
+          <p>Выдаем бесплатный доступ к нейросетям, готовые промпты и пошаговые уроки. Вы делаете вирусный нейро-ролик за пару минут прямо с телефона.</p>
         </div>
       </div>
 
@@ -1280,7 +1099,7 @@
         <div class="step-num">4</div>
         <div class="step-body">
           <h6>Загрузить его в TikTok</h6>
-          <p>Открываете приложение, прикрепляете скачанное видео и жмете «Опубликовать». Занимает меньше 1 минуты.</p>
+          <p>Открываете американский TikTok, прикрепляете созданный нейро-ролик и жмете «Опубликовать». Занимает меньше 1 минуты.</p>
         </div>
       </div>
 
@@ -1314,13 +1133,13 @@
 
       <div class="feature-card">
         <div class="feature-main">
-          <div class="feature-icon-box">🎬</div>
+          <div class="feature-icon-box">🤖</div>
           <div class="feature-content">
-            <h5>Готовые интересные видео</h5>
-            <p>Интересные моменты популярных шоу и подкастов с субтитрами. Вам монтировать ничего не нужно.</p>
+            <h5>Доступ к нейросетям и обучение</h5>
+            <p>Оплаченные нейросети для создания нейро-роликов, рабочие промпты и пошаговые уроки с нуля.</p>
           </div>
         </div>
-        <span class="status-tag orange">Каждый день</span>
+        <span class="status-tag orange">Под ключ</span>
       </div>
 
       <div class="feature-card">
@@ -1339,7 +1158,7 @@
           <div class="feature-icon-box">🤝</div>
           <div class="feature-content">
             <h5>Честная выплата: 60% вам</h5>
-            <p>Вы получаете большую часть — 60% от всех денег, 40% берет команда за аккаунты и монтаж.</p>
+            <p>Вы получаете большую часть — 60% от всех денег, 40% берет команда за аккаунты, нейросети и обучение.</p>
           </div>
         </div>
         <span class="status-tag">60% ваши</span>
@@ -1419,7 +1238,7 @@
             <li>Официальная оплата за каждый просмотр</li>
             <li>Платят в долларах за зрителей из США</li>
             <li>Мы меняем доллары и платим вам в рублях</li>
-            <li>Все аккаунты и видео уже готовы к работе</li>
+            <li>Выдаем аккаунты, нейросети и обучение</li>
           </ul>
         </div>
       </div>
@@ -1437,8 +1256,7 @@
         <span>▾</span>
       </div>
       <div class="faq-a">
-        Вообще нет! Все видео уже нарезаны и снабжены понятными субтитрами. Названия и хэштеги бот выдает в один клик —
-        вы просто копируете и вставляете.
+        Вообще нет! В обучении мы даем готовые шаблоны и промпты на английском, а нейросети сами генерируют озвучку, текст и картинку — вам нужно просто повторять по шагам.
       </div>
     </div>
 
@@ -1448,7 +1266,7 @@
         <span>▾</span>
       </div>
       <div class="faq-a">
-        Ни в коем случае. Никаких платных курсов или взносов. Аккаунты и видео мы выдаем бесплатно. Наша прибыль — это
+        Ни в коем случае. Никаких платных курсов, подписок или взносов. Аккаунты TikTok, доступ к нейросетям и полное обучение мы выдаем бесплатно. Наша прибыль — это
         40% с монетизации, которую принесут ваши ролики. Вы зарабатываете — мы зарабатываем.
       </div>
     </div>
@@ -1470,7 +1288,7 @@
         <span>▾</span>
       </div>
       <div class="faq-a">
-        Около 15–20 минут в день. Скачали готовое видео из бота со своего телефона, нажали «Опубликовать» — и
+        Около 20–30 минут в день. Создали нейро-ролики по готовой схеме прямо со своего телефона, загрузили в TikTok — и
         занимаетесь своими обычными делами.
       </div>
     </div>
@@ -1481,8 +1299,8 @@
         <span>▾</span>
       </div>
       <div class="faq-a">
-        Справится абсолютно каждый. Вся работа сводится к нажатию нескольких кнопок на телефоне. Мы даем понятную
-        пошаговую инструкцию, а в чате всегда есть куратор, который подскажет, если возникнет вопрос.
+        Справится абсолютно каждый — опыт в монтаже или нейросетях не нужен. Мы пошагово обучаем всему с нуля на понятных
+        примерах, а в чате всегда есть куратор, который подскажет, если возникнет вопрос.
       </div>
     </div>
   </div>
@@ -1643,7 +1461,7 @@
 
       try { localStorage.removeItem('amerax_unlocked'); } catch (e) {}
 
-      ['.app-wrapper', '#bottomBar', '#introOverlay', '#introSheet', '#preloader'].forEach(sel => {
+      ['.app-wrapper', '#bottomBar', '#preloader'].forEach(sel => {
         const el = document.querySelector(sel);
         if (el) el.remove();
       });
@@ -1672,7 +1490,6 @@
         }
       } catch (e) {}
       checkScroll();
-      initIntroModal();
     }
 
     const accessGatePromise = (async () => {
@@ -1800,7 +1617,7 @@
         fillLayer.style.clipPath = 'inset(0 0% 0 0)';
       }
 
-      const finalStr = "🚀 Получить аккаунт и видео 🔓";
+      const finalStr = "🚀 Получить доступ и обучение 🔓";
       const baseLabel = document.getElementById('btnLabelBase');
       const fillLabel = document.getElementById('btnLabelFill');
       if (baseLabel) baseLabel.innerText = finalStr;
@@ -1892,55 +1709,6 @@
           window.location.href = returnUrl;
         }
       });
-    }
-
-    // ---------------- INTRO STARTUP WARNING MODAL ----------------
-    function initIntroModal() {
-      if (accessBlocked || !accessGranted) return;
-      const modal = document.getElementById('introSheet');
-      const overlay = document.getElementById('introOverlay');
-      const content = document.querySelector('.app-wrapper');
-      const btn = document.getElementById('introSheetBtn');
-      const bottomBar = document.getElementById('bottomBar');
-
-      if (!modal || !overlay || !btn) return;
-
-      if (bottomBar) bottomBar.classList.add('hidden');
-
-      setTimeout(() => {
-        if (accessBlocked) return;
-        modal.classList.add('show');
-        overlay.classList.add('show');
-        if (content) content.classList.add('blurred');
-        document.body.style.overflow = 'hidden';
-      }, 150);
-
-      let timeLeft = 5;
-      const timer = setInterval(() => {
-        timeLeft--;
-        if (timeLeft > 0) {
-          btn.innerHTML = `Ожидание <span class="intro-timer-red">(${timeLeft})</span>`;
-        } else {
-          clearInterval(timer);
-          btn.innerText = "Я понял, продолжить";
-          btn.classList.remove('disabled');
-
-          btn.onclick = () => {
-            modal.classList.remove('show');
-            overlay.classList.remove('show');
-            if (content) content.classList.remove('blurred');
-            document.body.style.overflow = '';
-
-            if (bottomBar) bottomBar.classList.remove('hidden');
-
-            try {
-              if (window.Telegram?.WebApp?.HapticFeedback) {
-                window.Telegram.WebApp.HapticFeedback.notificationOccurred('success');
-              }
-            } catch (e) {}
-          };
-        }
-      }, 1000);
     }
   </script>
 </body>
