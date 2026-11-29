@@ -5,12 +5,11 @@
   <meta charset="UTF-8">
   <meta name="viewport"
     content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>AMERAX — Простой заработок на видео в TikTok</title>
+  <title>AMERAX — Обход геоблока и установка TikTok USA</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
-    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg-main: #09090b;
@@ -20,13 +19,15 @@
       --border-subtle: rgba(255, 255, 255, 0.08);
       --border-active: rgba(255, 87, 34, 0.45);
       --accent: #ff5722;
-      --accent-hover: #ff6f43;
+      --accent-hover: #ff7043;
       --accent-glow: rgba(255, 87, 34, 0.35);
       --text-white: #ffffff;
       --text-muted: #8e8e99;
       --text-dim: #60606b;
       --green: #22c55e;
       --green-glow: rgba(34, 197, 94, 0.3);
+      --red: #ef4444;
+      --blue: #3b82f6;
     }
 
     * {
@@ -46,7 +47,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* ---------------- PRELOADER (TopSkin Style) ---------------- */
+    /* ---------------- PRELOADER ---------------- */
     #preloader {
       position: fixed;
       inset: 0;
@@ -70,7 +71,6 @@
       align-items: center;
       gap: 10px;
       margin-bottom: 22px;
-      transform: translateY(-4px);
     }
 
     .preloader-crown {
@@ -109,17 +109,17 @@
       left: 0;
       height: 100%;
       width: 0%;
-      background: linear-gradient(90deg, #ff5722 0%, #ff7043 100%);
+      background: linear-gradient(90deg, #ff5722 0%, #22c55e 100%);
       border-radius: 999px;
       box-shadow: 0 0 12px rgba(255, 87, 34, 0.75);
       transition: width 0.08s linear;
     }
 
-    /* ---------------- MAIN LAYOUT ---------------- */
+    /* ---------------- LAYOUT ---------------- */
     .app-wrapper {
       max-width: 580px;
       margin: 0 auto;
-      padding: 16px 14px calc(75px + env(safe-area-inset-bottom, 0px));
+      padding: 16px 14px 32px;
       position: relative;
     }
 
@@ -156,17 +156,13 @@
 
     .header-sub {
       font-size: 11px;
-      font-weight: 500;
-      color: var(--text-muted);
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
       display: flex;
       align-items: center;
       gap: 5px;
-    }
-
-    .header-sub svg {
-      width: 12px;
-      height: 10px;
-      fill: var(--accent);
     }
 
     .header-title {
@@ -176,13 +172,7 @@
       letter-spacing: -0.2px;
     }
 
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .online-badge {
+    .security-badge {
       display: flex;
       align-items: center;
       gap: 6px;
@@ -200,1516 +190,1584 @@
       height: 7px;
       background: #22c55e;
       border-radius: 50%;
-      box-shadow: 0 0 8px #22c55e;
-      animation: pulse 1.8s infinite;
+      box-shadow: 0 0 6px #22c55e;
     }
 
-    @keyframes pulse {
-      0% {
-        opacity: 0.5;
-        transform: scale(0.9);
-      }
-
-      50% {
-        opacity: 1;
-        transform: scale(1.15);
-      }
-
-      100% {
-        opacity: 0.5;
-        transform: scale(0.9);
-      }
+    /* Hero Banner */
+    .hero-img-container {
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 87, 34, 0.25);
+      margin-bottom: 16px;
+      background: #000;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.5), 0 0 25px rgba(255, 87, 34, 0.12);
     }
 
-    /* Hero Banner Card */
-    .hero-card {
-      background: linear-gradient(145deg, #18181f 0%, #121216 100%);
-      border: 1px solid rgba(255, 87, 34, 0.22);
-      border-radius: 22px;
-      padding: 24px 20px;
-      margin-bottom: 14px;
+    .hero-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    /* Safety Card (Главная плашка доверия) */
+    .safety-card {
+      background: linear-gradient(145deg, rgba(34, 197, 94, 0.08) 0%, rgba(20, 20, 24, 0.95) 100%);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 20px;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4), 0 0 25px rgba(255, 87, 34, 0.08);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4), 0 0 20px rgba(34, 197, 94, 0.08);
     }
 
-    .hero-card::before {
+    .safety-card::before {
       content: '';
       position: absolute;
-      top: -40px;
-      right: -40px;
-      width: 140px;
-      height: 140px;
-      background: radial-gradient(circle, rgba(255, 87, 34, 0.22) 0%, transparent 70%);
+      top: -30px;
+      right: -30px;
+      width: 110px;
+      height: 110px;
+      background: radial-gradient(circle, rgba(34, 197, 94, 0.25) 0%, transparent 70%);
       pointer-events: none;
     }
 
-    .hero-tag {
+    .safety-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .shield-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #22c55e;
+    }
+
+    .safety-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.2px;
+    }
+
+    .safety-subtitle {
+      font-size: 12px;
+      color: #4ade80;
+      font-weight: 600;
+    }
+
+    .safety-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .safety-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #d1d5db;
+    }
+
+    .safety-item strong {
+      color: #ffffff;
+    }
+
+    .check-circle {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, 0.2);
+      color: #22c55e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Explanation Notice */
+    .notice-card {
+      background: rgba(255, 87, 34, 0.08);
+      border: 1px solid rgba(255, 87, 34, 0.28);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      line-height: 1.45;
+      color: #fed7aa;
+    }
+
+    .notice-card strong {
+      color: #fff;
+    }
+
+    /* Account Data Card */
+    .acc-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-active);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 24px;
+      position: relative;
+    }
+
+    .acc-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(255, 87, 34, 0.15);
-      border: 1px solid rgba(255, 87, 34, 0.35);
-      padding: 5px 11px;
+      background: rgba(255, 87, 34, 0.14);
+      border: 1px solid rgba(255, 87, 34, 0.3);
+      padding: 4px 10px;
       border-radius: 20px;
       font-size: 11px;
       font-weight: 700;
       color: var(--accent);
+      margin-bottom: 12px;
       text-transform: uppercase;
       letter-spacing: 0.5px;
+    }
+
+    .acc-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
       margin-bottom: 14px;
     }
 
-    .hero-title {
-      font-size: 22px;
-      font-weight: 900;
-      line-height: 1.25;
-      color: var(--text-white);
-      margin-bottom: 10px;
-      letter-spacing: -0.4px;
-    }
-
-    .hero-title span {
-      background: linear-gradient(90deg, #ff5722, #ff8a65);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .hero-desc {
-      font-size: 13.5px;
-      line-height: 1.55;
+    .acc-label {
+      font-size: 11px;
+      font-weight: 600;
       color: var(--text-muted);
-      margin-bottom: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
 
-    .hero-chips {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+    .acc-field-wrap {
+      display: flex;
+      align-items: center;
       gap: 8px;
-    }
-
-    .chip {
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--bg-card-sub);
       border: 1px solid var(--border-subtle);
       border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+      padding: 10px 14px;
+    }
+
+    .acc-value {
+      flex: 1;
+      font-family: 'Inter', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-white);
+      user-select: all;
+      word-break: break-all;
+    }
+
+    .copy-btn {
+      background: linear-gradient(135deg, #ff5722 0%, #ff7043 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
       font-size: 12px;
-      font-weight: 600;
-      color: #e4e4e7;
-    }
-
-    .chip-icon {
-      font-size: 16px;
-      line-height: 1;
-    }
-
-    /* Payouts Stats Card */
-    .payouts-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 16px 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 20px;
+      font-weight: 700;
       cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
-    }
-
-    .payouts-card:hover {
-      background: var(--bg-card-sub);
-      border-color: rgba(255, 87, 34, 0.25);
-    }
-
-    .payouts-left {
       display: flex;
       align-items: center;
-      gap: 14px;
-    }
-
-    .wallet-box {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      background: rgba(255, 87, 34, 0.12);
-      border: 1px solid rgba(255, 87, 34, 0.3);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--accent);
+      gap: 6px;
+      transition: transform 0.15s ease, opacity 0.15s ease;
       flex-shrink: 0;
     }
 
-    .payouts-text h4 {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text-white);
-      margin-bottom: 2px;
+    .copy-btn:active {
+      transform: scale(0.95);
+      opacity: 0.9;
     }
 
-    .payouts-text p {
-      font-size: 12px;
-      color: var(--text-muted);
+    .copy-btn.copied {
+      background: #22c55e;
     }
 
-    .payouts-text p b {
-      color: #4ade80;
-    }
-
-    .chevron {
-      color: var(--text-dim);
-      font-size: 18px;
-    }
-
-    /* Section Headers */
-    .section-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--text-white);
-      margin: 24px 4px 14px;
-      letter-spacing: -0.3px;
+    /* Section Header */
+    .sec-header {
+      margin-bottom: 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
     }
 
-    .section-title .badge-pill {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--accent);
-      background: rgba(255, 87, 34, 0.1);
-      border: 1px solid rgba(255, 87, 34, 0.25);
-      padding: 4px 9px;
-      border-radius: 12px;
+    .sec-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-white);
+      letter-spacing: -0.3px;
     }
 
-    /* ---------------- 5 STEPS SECTION (ЧТО НУЖНО ДЕЛАТЬ) ---------------- */
-    .steps-wrap {
+    .sec-badge {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    /* Steps Cards */
+    .steps-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 20px;
+      position: relative;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .step-card:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .step-number {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ff5722 0%, #ff7043 100%);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(255, 87, 34, 0.35);
+    }
+
+    .step-heading-wrap {
+      flex: 1;
+    }
+
+    .step-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-white);
+      margin-bottom: 4px;
+      line-height: 1.35;
+    }
+
+    .step-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    /* iOS Mockup Box */
+    .mockup-box {
+      background: #000000;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 16px;
+      position: relative;
+      margin-top: 12px;
+      overflow: hidden;
+    }
+
+    .mockup-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10px;
+      font-weight: 700;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 10px;
+    }
+
+    .mockup-badge svg {
+      width: 12px;
+      height: 12px;
+      fill: currentColor;
+    }
+
+    .ios-screen {
+      background: #1c1c1e;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px;
+      position: relative;
+    }
+
+    /* Visual highlight pointer */
+    .pointer-pulse {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 87, 34, 0.25);
+      border: 2px solid #ff5722;
+      box-shadow: 0 0 10px rgba(255, 87, 34, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .pointer-arrow {
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    /* Warning alert in step 4 */
+    .step-alert {
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: #fca5a5;
+    }
+
+    .step-alert strong {
+      color: #ffffff;
+    }
+
+    /* FAQ Section */
+    .faq-container {
       display: flex;
       flex-direction: column;
       gap: 10px;
       margin-bottom: 24px;
     }
 
-    .step-item {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 15px 16px;
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .step-item:hover {
-      background: var(--bg-card-sub);
-      border-color: rgba(255, 87, 34, 0.25);
-    }
-
-    .step-num {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: rgba(255, 87, 34, 0.15);
-      border: 1px solid rgba(255, 87, 34, 0.45);
-      color: var(--accent);
-      font-weight: 800;
-      font-size: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-      box-shadow: 0 0 12px rgba(255, 87, 34, 0.2);
-    }
-
-    .step-body h6 {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text-white);
-      margin-bottom: 3px;
-    }
-
-    .step-body p {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
-    /* ---------------- FEATURES SECTION (ЧТО МЫ ВЫДАЕМ) ---------------- */
-    .feature-group {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 22px;
-    }
-
-    .feature-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 14px 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      transition: transform 0.15s ease, background 0.2s ease;
-    }
-
-    .feature-card:active {
-      transform: scale(0.99);
-    }
-
-    .feature-main {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .feature-icon-box {
-      width: 42px;
-      height: 42px;
-      border-radius: 13px;
-      background: var(--bg-card-sub);
-      border: 1px solid var(--border-subtle);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 19px;
-      flex-shrink: 0;
-    }
-
-    .feature-content h5 {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-white);
-      margin-bottom: 2px;
-    }
-
-    .feature-content p {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.35;
-    }
-
-    .status-tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 5px 10px;
-      border-radius: 10px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-subtle);
-      color: #d1d5db;
-      white-space: nowrap;
-    }
-
-    .status-tag.green {
-      background: rgba(34, 197, 94, 0.12);
-      border-color: rgba(34, 197, 94, 0.3);
-      color: #4ade80;
-    }
-
-    .status-tag.orange {
-      background: rgba(255, 87, 34, 0.12);
-      border-color: rgba(255, 87, 34, 0.35);
-      color: var(--accent);
-    }
-
-    /* ---------------- CALCULATOR CARD ---------------- */
-    .calc-card {
-      background: linear-gradient(180deg, #17171d 0%, #121216 100%);
-      border: 1px solid rgba(255, 87, 34, 0.28);
-      border-radius: 22px;
-      padding: 22px 20px;
-      margin: 16px 0 24px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
-    }
-
-    .calc-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .calc-header h4 {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text-white);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      margin: 0;
-    }
-
-    .calc-rate-badge {
-      font-size: 11px;
-      font-weight: 700;
-      color: #4ade80;
-      background: rgba(34, 197, 94, 0.12);
-      border: 1px solid rgba(34, 197, 94, 0.3);
-      padding: 4px 9px;
-      border-radius: 10px;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .calc-row {
-      margin-bottom: 18px;
-    }
-
-    .calc-label-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 8px;
-    }
-
-    .calc-label {
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-    }
-
-    .calc-val-live {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--accent);
-    }
-
-    /* Range slider styled */
-    .calc-slider {
-      -webkit-appearance: none;
-      width: 100%;
-      height: 7px;
-      border-radius: 999px;
-      background: #272730;
-      outline: none;
-      cursor: pointer;
-    }
-
-    .calc-slider::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--accent);
-      cursor: pointer;
-      box-shadow: 0 0 14px rgba(255, 87, 34, 0.85);
-      border: 2px solid #ffffff;
-      transition: transform 0.1s ease;
-    }
-
-    .calc-slider::-webkit-slider-thumb:active {
-      transform: scale(1.15);
-    }
-
-    .video-chips-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-top: 6px;
-    }
-
-    .vchip {
-      background: var(--bg-card-sub);
-      border: 1px solid var(--border-subtle);
-      border-radius: 11px;
-      padding: 9px 4px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #a1a1aa;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .vchip.active {
-      background: rgba(255, 87, 34, 0.15);
-      border-color: var(--accent);
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    /* Calc Profit Result Box */
-    .calc-result-box {
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px dashed rgba(255, 87, 34, 0.35);
-      border-radius: 16px;
-      padding: 16px;
-      margin-top: 18px;
-    }
-
-    .res-top {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-    }
-
-    .res-metric {
-      font-size: 11px;
-      color: var(--text-dim);
-      text-transform: uppercase;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-      margin-bottom: 4px;
-    }
-
-    .res-num-sub {
-      font-size: 13.5px;
-      font-weight: 800;
-      color: #e4e4e7;
-    }
-
-    .res-main-title {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .res-main-amount {
-      font-size: 28px;
-      font-weight: 900;
-      letter-spacing: -0.6px;
-      background: linear-gradient(90deg, #ff5722 0%, #ff8a65 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 4px;
-    }
-
-    .res-rub-sub {
-      font-size: 13px;
-      font-weight: 600;
-      color: #4ade80;
-    }
-
-    .calc-note {
-      font-size: 11px;
-      color: var(--text-dim);
-      line-height: 1.45;
-      margin-top: 12px;
-      text-align: left;
-    }
-
-    /* ---------------- COMPARISON CARD ---------------- */
-    .compare-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 18px 16px;
-      margin-bottom: 22px;
-    }
-
-    .compare-header {
-      font-size: 15px;
-      font-weight: 800;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 7px;
-    }
-
-    .compare-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .comp-col {
-      border-radius: 14px;
-      padding: 14px 12px;
-    }
-
-    .comp-col.bad {
-      background: rgba(239, 68, 68, 0.06);
-      border: 1px solid rgba(239, 68, 68, 0.2);
-    }
-
-    .comp-col.good {
-      background: rgba(34, 197, 94, 0.07);
-      border: 1px solid rgba(34, 197, 94, 0.28);
-    }
-
-    .comp-head {
-      font-size: 12px;
-      font-weight: 800;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .comp-col.bad .comp-head {
-      color: #f87171;
-    }
-
-    .comp-col.good .comp-head {
-      color: #4ade80;
-    }
-
-    .comp-list {
-      list-style: none;
-      font-size: 11.5px;
-      line-height: 1.45;
-      color: #d1d5db;
-    }
-
-    .comp-list li {
-      margin-bottom: 8px;
-      position: relative;
-      padding-left: 14px;
-    }
-
-    .comp-list li::before {
-      content: '•';
-      position: absolute;
-      left: 0;
-      color: var(--text-dim);
-    }
-
-    /* FAQ Details */
     .faq-item {
       background: var(--bg-card);
       border: 1px solid var(--border-subtle);
-      border-radius: 14px;
-      margin-bottom: 8px;
+      border-radius: 16px;
       overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-item.active {
+      border-color: rgba(255, 87, 34, 0.4);
     }
 
     .faq-q {
-      padding: 14px 16px;
-      font-size: 13px;
+      padding: 16px 18px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--text-white);
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       cursor: pointer;
+      user-select: none;
+    }
+
+    .faq-chevron {
+      width: 16px;
+      height: 16px;
+      stroke: var(--text-muted);
+      transition: transform 0.3s ease, stroke 0.2s ease;
+    }
+
+    .faq-item.active .faq-chevron {
+      transform: rotate(180deg);
+      stroke: var(--accent);
     }
 
     .faq-a {
-      padding: 0 16px 14px;
-      font-size: 12px;
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s ease;
+      font-size: 13px;
       color: var(--text-muted);
-      line-height: 1.45;
-      display: none;
+      line-height: 1.5;
+      padding: 0 18px;
     }
 
-    .faq-item.open .faq-a {
-      display: block;
+    .faq-item.active .faq-a {
+      max-height: 300px;
+      padding: 0 18px 16px;
     }
 
-    .faq-item.open .faq-q {
-      color: var(--accent);
+    .faq-a strong {
+      color: #ffffff;
     }
 
-    /* ---------------- BOTTOM FLOATING ACTION BAR ---------------- */
+    /* Fixed Bottom Action Bar */
     .bottom-bar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      padding: 10px 18px calc(10px + env(safe-area-inset-bottom, 0px));
-      background: linear-gradient(180deg, rgba(9, 9, 11, 0) 0%, rgba(9, 9, 11, 0.92) 30%, #09090b 100%);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
+      background: rgba(9, 9, 11, 0.92);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 16px;
       z-index: 1000;
-      display: flex;
-      justify-content: center;
-      transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
-    .progress-btn {
-      position: relative;
+    .bottom-bar-inner {
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    .btn-main {
       width: 100%;
-      max-width: 520px;
-      height: 54px;
+      background: linear-gradient(135deg, #ff5722 0%, #ff7043 100%);
+      color: #ffffff;
+      border: none;
       border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.05);
-      cursor: not-allowed;
-      overflow: hidden;
-      padding: 0;
-      transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.15s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .progress-btn.active {
-      cursor: pointer;
-      border-color: var(--accent);
-      box-shadow: 0 4px 25px rgba(255, 87, 34, 0.45);
-    }
-
-    .progress-btn.active:active {
-      transform: scale(0.98);
-    }
-
-    .btn-layer {
-      position: absolute;
-      inset: 0;
+      padding: 16px 20px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
       display: flex;
       align-items: center;
       justify-content: center;
-      pointer-events: none;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255, 87, 34, 0.35);
+      transition: transform 0.15s ease, opacity 0.15s ease;
     }
 
-    .btn-base {
-      z-index: 1;
-      background: transparent;
-      color: #71717a;
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: -0.2px;
+    .btn-main:active {
+      transform: scale(0.98);
+      opacity: 0.92;
     }
 
-    .btn-fill {
-      z-index: 2;
-      background: linear-gradient(90deg, #ff5722 0%, #ff7043 100%);
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-60px);
+      background: #22c55e;
       color: #ffffff;
-      font-weight: 800;
-      font-size: 14px;
-      letter-spacing: -0.2px;
-      will-change: clip-path;
-      transition: clip-path 0.08s ease-out;
-      overflow: hidden;
-      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.4);
-    }
-
-    .btn-label {
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.4);
+      z-index: 100000;
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 8px;
     }
 
-    /* ---------------- ACCESS BLOCKED SCREEN & GATE ---------------- */
-    body.access-gate-pending .app-wrapper,
-    body.access-gate-pending .bottom-bar {
-      visibility: hidden !important;
-      pointer-events: none !important;
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
     }
 
-    .blocked-screen {
+    /* Modal Overlay (Unclosable Expired Popup) */
+    .modal-overlay {
       position: fixed;
       inset: 0;
-      background: #09090b;
-      background-image: radial-gradient(circle at 50% 25%, rgba(255, 87, 34, 0.08), transparent 60%);
-      z-index: 9999999;
-      display: none;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 24px;
+      padding: 20px;
+      z-index: 9999999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
     }
 
-    .blocked-card {
-      width: 100%;
-      max-width: 380px;
-      background: linear-gradient(145deg, #16161c 0%, #101014 100%);
-      border: 1px solid rgba(255, 87, 34, 0.25);
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      background: linear-gradient(145deg, #18181c 0%, #0e0e12 100%);
+      border: 1px solid rgba(239, 68, 68, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.9), 0 0 40px rgba(239, 68, 68, 0.22);
       border-radius: 24px;
-      padding: 32px 24px;
+      padding: 28px 22px;
+      max-width: 360px;
+      width: 100%;
       text-align: center;
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 87, 34, 0.08);
+      transform: scale(0.9);
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
-    .blocked-icon-wrap {
+    .modal-overlay.active .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-icon-wrap {
       width: 64px;
       height: 64px;
       border-radius: 20px;
-      background: rgba(255, 87, 34, 0.12);
-      border: 1px solid rgba(255, 87, 34, 0.35);
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.35);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 20px;
-      box-shadow: 0 0 24px rgba(255, 87, 34, 0.18);
+      margin: 0 auto 18px;
+      box-shadow: 0 0 20px rgba(239, 68, 68, 0.2);
     }
 
-    .blocked-title {
-      font-size: 20px;
+    .modal-title {
+      font-size: 19px;
       font-weight: 800;
       color: #ffffff;
-      line-height: 1.3;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       letter-spacing: -0.3px;
     }
 
-    .blocked-desc {
+    .modal-text {
       font-size: 14px;
+      color: #d1d5db;
       line-height: 1.5;
-      color: #8e8e99;
-      margin: 0;
+      margin-bottom: 24px;
+    }
+
+    .modal-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #ff5722 0%, #ff7043 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 20px;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(255, 87, 34, 0.4);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .modal-btn:active {
+      transform: scale(0.97);
+      opacity: 0.9;
+    }
+
+    /* Account Timer Header & Badge */
+    .acc-card-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .acc-timer-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 146px;
+      background: rgba(255, 87, 34, 0.12);
+      border: 1px solid rgba(255, 87, 34, 0.32);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ff7043;
+      letter-spacing: 0.2px;
+      flex-shrink: 0;
+      box-sizing: border-box;
+      transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .timer-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #ff5722;
+      box-shadow: 0 0 8px #ff5722;
+      flex-shrink: 0;
+    }
+
+    .timer-label {
+      color: #9ca3af;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .timer-val {
+      font-family: 'SF Mono', Consolas, Monaco, ui-monospace, monospace;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-feature-settings: "tnum";
+      font-feature-settings: "tnum";
+      font-weight: 800;
+      color: #ffffff;
+      font-size: 12px;
+      letter-spacing: 0.5px;
+      display: inline-block;
+      width: 44px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .acc-timer-badge.warning {
+      background: rgba(239, 68, 68, 0.18);
+      border-color: rgba(239, 68, 68, 0.55);
+      color: #ef4444;
+    }
+
+    .acc-timer-badge.warning .timer-dot {
+      background: #ef4444;
+      box-shadow: 0 0 10px #ef4444;
+    }
+
+    .acc-timer-badge.warning .timer-label {
+      color: #fca5a5;
+    }
+
+    .acc-timer-badge.warning .timer-val {
+      color: #ef4444;
+    }
+
+    /* ---------------- INTRO STARTUP WARNING MODAL ---------------- */
+    .app-wrapper {
+      transition: filter 0.4s ease, transform 0.4s ease;
+    }
+
+    .app-wrapper.blurred {
+      filter: blur(10px);
+      transform: scale(0.98);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .intro-modal-overlay {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(5, 5, 10, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      z-index: 999998;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .intro-modal-overlay.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .intro-modal-card {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.92);
+      width: 88%;
+      max-width: 390px;
+      background: rgba(18, 18, 24, 0.94);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 26px 22px 22px;
+      box-sizing: border-box;
+      z-index: 999999;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 40px rgba(255, 87, 34, 0.12);
+      text-align: left;
+    }
+
+    .intro-modal-card.show {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .intro-modal-bubble {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(255, 179, 0, 0.12);
+      border: 1px solid rgba(255, 179, 0, 0.32);
+      padding: 5px 13px 5px 9px;
+      border-radius: 9999px;
+      margin-bottom: 15px;
+      box-shadow: 0 2px 12px rgba(255, 179, 0, 0.08);
+    }
+
+    .intro-modal-icon {
+      width: 17px;
+      height: 17px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffd60a;
+      flex-shrink: 0;
+    }
+
+    .intro-modal-icon svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    .intro-modal-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #ffe899;
+      letter-spacing: 0.1px;
+      line-height: 1;
+    }
+
+    .intro-modal-text {
+      font-size: 15.5px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: #cacedb;
+      margin: 0 0 22px;
+      text-align: left;
+    }
+
+    .intro-modal-text b,
+    .intro-modal-text strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .intro-modal-btn {
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 14px;
+      padding: 16px;
+      width: 100%;
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      box-sizing: border-box;
+      letter-spacing: -0.2px;
+      text-align: center;
+      border: none;
+      display: block;
+    }
+
+    .intro-modal-btn:not(.disabled) {
+      background: linear-gradient(135deg, #ff5722 0%, #ff7043 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 20px rgba(255, 87, 34, 0.45);
+      cursor: pointer;
+    }
+
+    .intro-modal-btn:not(.disabled):hover {
+      background: linear-gradient(135deg, #ff6a38 0%, #ff7f54 100%);
+      box-shadow: 0 6px 24px rgba(255, 87, 34, 0.55);
+    }
+
+    .intro-modal-btn.disabled {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #7a7a8c;
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .intro-timer-red {
+      color: #ff5722;
+      font-weight: 800;
+      margin-left: 2px;
+    }
+
+    .intro-modal-btn:active:not(.disabled) {
+      transform: scale(0.97);
     }
   </style>
 </head>
 
-<body class="access-gate-pending">
+<body>
 
-  <!-- ACCESS BLOCKED SCREEN -->
-  <div id="accessBlockedScreen" class="blocked-screen">
-    <div class="blocked-card">
-      <div class="blocked-icon-wrap">
-        <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#ff5722" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-        </svg>
-      </div>
-      <h2 class="blocked-title">Набор в команду временно закрыт</h2>
-      <p class="blocked-desc">В данный момент доступ к этой странице и подаче заявок ограничен.</p>
-    </div>
-  </div>
-
-  <!-- PRELOADER (Exact TopSkin style with AMERAX) -->
+  <!-- PRELOADER -->
   <div id="preloader">
     <div class="preloader-brand">
       <div class="preloader-crown">
-        <svg viewBox="0 0 28 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M2.5 18C7.5 19.5 20.5 19.5 25.5 18L24 7.5L18 12L14 3.5L10 12L4 7.5L2.5 18Z" fill="#ff5722"
-            stroke="#ff7043" stroke-width="1" stroke-linejoin="round" />
-          <ellipse cx="14" cy="18.5" rx="11.5" ry="2" fill="#d84315" />
+        <svg viewBox="0 0 24 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M2 17L4.5 5L9.5 11L12 3L14.5 11L19.5 5L22 17H2Z" fill="#ff5722"/>
+          <path d="M2 18H22V19.5H2V18Z" fill="#ff5722"/>
         </svg>
       </div>
-      <span class="preloader-name">AMERAX</span>
+      <div class="preloader-name">AMERAX</div>
     </div>
     <div class="preloader-track">
-      <div class="preloader-fill" id="preloaderFill"></div>
+      <div class="preloader-fill" id="preloader-fill"></div>
     </div>
   </div>
 
+  <!-- TOAST -->
+  <div id="toast">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-text">Скопировано в буфер!</span>
+  </div>
+
+  <!-- UNCLOSABLE EXPIRED MODAL -->
+  <div id="expired-modal" class="modal-overlay" onclick="event.stopPropagation()">
+    <div class="modal-card" onclick="event.stopPropagation()">
+      <div class="modal-icon-wrap">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"></circle>
+          <polyline points="12 6 12 12 16 14"></polyline>
+        </svg>
+      </div>
+      <div class="modal-title">Время iCloud истекло</div>
+      <div class="modal-text">
+        Время iCloud истекло. Получите новые данные для входа кнопкой ниже .
+      </div>
+      <button class="modal-btn" onclick="requestNewAccount()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21.5 2v6h-6M2.5 22v-6h6M2 11.5a10 10 0 0 1 18.8-4.3M22 12.5a10 10 0 0 1-18.8 4.2"/>
+        </svg>
+        <span>Получить новые данные</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- INTRO STARTUP WARNING MODAL -->
+  <div class="intro-modal-overlay" id="introOverlay"></div>
+  <div class="intro-modal-card" id="introSheet">
+    <div class="intro-modal-bubble">
+      <div class="intro-modal-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+          <line x1="12" y1="9" x2="12" y2="13"></line>
+          <line x1="12" y1="17" x2="12.01" y2="17"></line>
+        </svg>
+      </div>
+      <span class="intro-modal-title">Предупреждение</span>
+    </div>
+    <div class="intro-modal-text">Смена региона работает только через системное приложение <b>"Настройки"</b>. Не пытайтесь ввести данные в <b>App Store</b>!</div>
+    <button class="intro-modal-btn disabled" id="introSheetBtn">Ожидание <span class="intro-timer-red">(5)</span></button>
+  </div>
+
+  <!-- MAIN APP -->
   <div class="app-wrapper">
-    <!-- Top Header Navigation -->
+
+    <!-- Top Bar -->
     <header class="header-bar">
       <div class="header-left">
-        <div class="icon-btn">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#e4e4e7" stroke-width="2.2"
-            stroke-linecap="round">
-            <line x1="3" y1="12" x2="21" y2="12"></line>
-            <line x1="3" y1="6" x2="21" y2="6"></line>
-            <line x1="3" y1="18" x2="21" y2="18"></line>
+        <div class="icon-btn" onclick="closeWebApp()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
         </div>
         <div class="header-info">
-          <span class="header-sub">
-            <svg viewBox="0 0 24 24">
-              <path d="M5 16L3 5L8.5 10L12 4L15.5 10L21 5L19 16H5Z" />
+          <div class="header-sub">
+            <svg viewBox="0 0 24 20" fill="#ff5722" width="12" height="10">
+              <path d="M2 17L4.5 5L9.5 11L12 3L14.5 11L19.5 5L22 17H2Z"/>
             </svg>
-            Арбитраж трафика #1
-          </span>
-          <span class="header-title">AMERAX // Команда</span>
+            AMERAX TEAM
+          </div>
+          <div class="header-title">Обход геоблока Apple ID</div>
         </div>
       </div>
-      <div class="header-right">
-        <div class="online-badge">
-          <span class="pulse-dot"></span>
-          <span>1 480 участников</span>
-        </div>
+      <div class="security-badge" style="background: rgba(255, 87, 34, 0.12); border-color: rgba(255, 87, 34, 0.28); color: #ff7043;">
+        <span>⏱</span>
+        ~2 минуты
       </div>
     </header>
 
-    <!-- Hero Card -->
-    <div class="hero-card">
-      <div class="hero-tag">
-        <span>⚡ краткая инструкция</span>
-      </div>
-      <h1 class="hero-title">Заработок на <span>TikTok</span></h1>
-      <p class="hero-desc">
-        В США TikTok платит авторам до <b>$1.20 за 1 000 просмотров</b> по программе Creator Rewards.
-        Мы даём прогретые американские аккаунты, доступ к топовым нейросетям, пошагово обучаем созданию нейро-роликов и выводим заработанное на карты РФ и USDT!
-      </p>
-      <div class="hero-chips">
-        <div class="chip">
-          <span class="chip-icon">🤖</span>
-          <span>Доступ к нейросетям</span>
-        </div>
-        <div class="chip">
-          <span class="chip-icon">🎓</span>
-          <span>Пошаговое обучение</span>
-        </div>
-        <div class="chip">
-          <span class="chip-icon">💳</span>
-          <span>Выплаты на карту любого банка</span>
-        </div>
-        <div class="chip">
-          <span class="chip-icon">⏱</span>
-          <span>20–30 минут времени в день</span>
-        </div>
-      </div>
+    <!-- Hero Image Banner -->
+    <div class="hero-img-container">
+      <img src="assets/banner_step2_tiktok.jpg" alt="AMERAX Скачать TikTok США" class="hero-img"
+        onerror="this.style.display='none'">
     </div>
 
-    <!-- Live Payouts Banner (TopSkin Wallet Card) -->
-    <div class="payouts-card" onclick="document.getElementById('calcSection').scrollIntoView({behavior:'smooth'})">
-      <div class="payouts-left">
-        <div class="wallet-box">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <rect x="2" y="4" width="20" height="16" rx="4"></rect>
-            <path d="M16 12a2 2 0 1 0 4 0"></path>
+    <!-- Green Info Block -->
+    <div class="safety-card">
+      <div class="safety-header">
+        <div class="shield-icon-box">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <polyline points="9 12 11 14 15 10"></polyline>
           </svg>
         </div>
-        <div class="payouts-text">
-          <h4>Все выплаты команды AMERAX</h4>
-          <p>Выплачено за месяц: <b>$54,820</b> (~5.2 млн ₽)</p>
+        <div>
+          <div class="safety-title">Как устроен обход геоблока</div>
+          <div class="safety-subtitle">Быстрая смена региона на 2 минуты</div>
         </div>
       </div>
-      <span class="chevron">›</span>
-    </div>
-
-    <!-- 5 Steps Section: Что нужно делать? -->
-    <div class="section-title">
-      <span>Что нужно делать?</span>
-      <span class="badge-pill">Всего 5 шагов</span>
-    </div>
-
-    <div class="steps-wrap">
-      <div class="step-item">
-        <div class="step-num">1</div>
-        <div class="step-body">
-          <h6>Установить Американский TikTok</h6>
-          <p>Мы дадим понятную пошаговую инструкцию на 2 минуты. Легко ставится на ваш iPhone без сложных настроек.</p>
+      <div class="safety-list">
+        <div class="safety-item">
+          <div class="check-circle">✓</div>
+          <div><strong>Зачем через Настройки:</strong> TikTok США недоступен в РФ и открывается только при временной смене региона устройства.</div>
         </div>
-      </div>
-
-      <div class="step-item">
-        <div class="step-num">2</div>
-        <div class="step-body">
-          <h6>Получить свой аккаунт</h6>
-          <p>Бесплатно выдаем готовый профиль прямо в боте — вам не нужно ничего регистрировать, покупать или
-            подтверждать.</p>
+        <div class="safety-item">
+          <div class="check-circle">✓</div>
+          <div><strong>Данные сохраняются:</strong> При выходе выберите «Сохранить копию» — все фото, контакты и заметки останутся на телефоне.</div>
         </div>
-      </div>
-
-      <div class="step-item">
-        <div class="step-num">3</div>
-        <div class="step-body">
-          <h6>Создать нейро-ролик по обучению</h6>
-          <p>Выдаем бесплатный доступ к нейросетям, готовые промпты и пошаговые уроки. Вы делаете вирусный нейро-ролик за пару минут прямо с телефона.</p>
-        </div>
-      </div>
-
-      <div class="step-item">
-        <div class="step-num">4</div>
-        <div class="step-body">
-          <h6>Загрузить его в TikTok</h6>
-          <p>Открываете американский TikTok, прикрепляете созданный нейро-ролик и жмете «Опубликовать». Занимает меньше 1 минуты.</p>
-        </div>
-      </div>
-
-      <div class="step-item">
-        <div class="step-num">5</div>
-        <div class="step-body">
-          <h6>Получать свой % за просмотры</h6>
-          <p>Американский ТикТок платит за каждый просмотр. 60% чистой прибыли мы сразу переводим на вашу банковскую
-            карту.</p>
+        <div class="safety-item">
+          <div class="check-circle">✓</div>
+          <div><strong>Всего 2 минуты:</strong> Нажали «Загрузить» в App Store и сразу выходите обратно в свой родной аккаунт.</div>
         </div>
       </div>
     </div>
 
-    <!-- Features Section: Что вы получаете бесплатно -->
-    <div class="section-title">
-      <span>Вложений не нужно, мы выдаем:</span>
-      <!-- <span class="badge-pill">Всё готово</span> -->
+    <!-- Step-by-Step Guide -->
+    <div class="sec-header">
+      <div class="sec-title">Пошаговая инструкция</div>
+      <div class="sec-badge">6 простых шагов</div>
     </div>
 
-    <div class="feature-group">
-      <div class="feature-card">
-        <div class="feature-main">
-          <div class="feature-icon-box">🇺🇸</div>
-          <div class="feature-content">
-            <h5>Готовые аккаунты TikTok</h5>
-            <p>Специальные профили, где уже включена официальная оплата за просмотры.</p>
-          </div>
-        </div>
-        <span class="status-tag green">Бесплатно</span>
-      </div>
+    <div class="steps-container">
 
-      <div class="feature-card">
-        <div class="feature-main">
-          <div class="feature-icon-box">🤖</div>
-          <div class="feature-content">
-            <h5>Доступ к нейросетям и обучение</h5>
-            <p>Оплаченные нейросети для создания нейро-роликов, рабочие промпты и пошаговые уроки с нуля.</p>
-          </div>
-        </div>
-        <span class="status-tag orange">Под ключ</span>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-main">
-          <div class="feature-icon-box">💳</div>
-          <div class="feature-content">
-            <h5>Деньги прямо на вашу карту</h5>
-            <p>Сбер, Т-Банк, ВТБ, карта МИР по СБП в рублях без комиссий или в USDT.</p>
-          </div>
-        </div>
-        <span class="status-tag green">Без задержек</span>
-      </div>
-
-      <div class="feature-card">
-        <div class="feature-main">
-          <div class="feature-icon-box">🤝</div>
-          <div class="feature-content">
-            <h5>Честная выплата: 60% вам</h5>
-            <p>Вы получаете большую часть — 60% от всех денег, 40% берет команда за аккаунты, нейросети и обучение.</p>
-          </div>
-        </div>
-        <span class="status-tag">60% ваши</span>
-      </div>
-    </div>
-
-    <!-- Calculator Section -->
-    <div class="calc-card" id="calcSection">
-      <div class="calc-header">
-        <h4>
-          <span>🧮</span> Больше работаешь = больше зарабатываешь!
-        </h4>
-        <span class="calc-rate-badge">Оплата за просмотры</span>
-      </div>
-
-      <div class="calc-row">
-        <div class="calc-label-bar">
-          <span class="calc-label">Сколько просмотров набирают видео в день:</span>
-          <span class="calc-val-live" id="calcViewsText">32 000 👁</span>
-        </div>
-        <input type="range" min="1000" max="150000" step="1000" value="32000" class="calc-slider" id="viewsSlider">
-      </div>
-
-      <div class="calc-row">
-        <div class="calc-label-bar">
-          <span class="calc-label">Сколько роликов выкладываете в день:</span>
-          <span class="calc-val-live" id="calcVidsText">5 роликов</span>
-        </div>
-        <div class="video-chips-row">
-          <div class="vchip active" onclick="setVidsCount(5)">5 видео</div>
-          <div class="vchip" onclick="setVidsCount(10)">10 видео</div>
-          <div class="vchip" onclick="setVidsCount(15)">15 видео</div>
-          <div class="vchip" onclick="setVidsCount(20)">20+ видео</div>
-        </div>
-      </div>
-
-      <div class="calc-result-box">
-        <div class="res-top">
-          <div>
-            <div class="res-metric">Доход всех видео за день</div>
-            <div class="res-num-sub" id="resDailyVal">$88.0 (≈8 448 ₽)</div>
-          </div>
-          <div style="text-align: right;">
-            <div class="res-metric">Общий доход за месяц</div>
-            <div class="res-num-sub" id="resMonthlyVal">$2 640 (≈253 440 ₽)</div>
+      <!-- STEP 1 -->
+      <div class="step-card">
+        <div class="step-top">
+          <div class="step-number">1</div>
+          <div class="step-heading-wrap">
+            <div class="step-title">Откройте «Настройки» ⚙️ и нажмите на свой Apple ID</div>
+            <div class="step-desc">Откройте системное приложение <strong>Настройки</strong> на вашем iPhone. В самом верху нажмите на первую строку — ваше имя и аватарку профиля Apple ID / iCloud.</div>
           </div>
         </div>
 
-        <div class="res-main-title">Ваша чистая выплата на руки в месяц (60%):</div>
-        <div class="res-main-amount" id="resWorkerProfitRub">≈ 152 064 ₽</div>
-        <div class="res-rub-sub" id="resWorkerProfitUsd">или $1 584 чистыми на карту любого банка</div>
-        <p class="calc-note">
-          *В США ТикТок платит за просмотры в 15 раз больше, чем в России. Чем дольше вы ведёте свой аккаунт, тем больше
-          он будет приносить прибыли.
-        </p>
+        <div class="mockup-box">
+          <div class="mockup-badge">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+            Настройки iPhone // Верхняя строка
+          </div>
+          <div class="ios-screen" style="position:relative;">
+            <div style="font-size:22px; font-weight:800; color:#fff; margin-bottom:12px;">Настройки</div>
+            <div style="background:#2c2c2e; border-radius:12px; padding:12px; display:flex; align-items:center; gap:12px; position:relative;">
+              <div style="width:46px; height:46px; border-radius:50%; background:#0a84ff; display:flex; align-items:center; justify-content:center; color:#fff; font-size:18px; font-weight:700;">
+                👤
+              </div>
+              <div style="flex:1;">
+                <div style="font-size:16px; font-weight:700; color:#fff;">Ваше Имя</div>
+                <div style="font-size:12px; color:#8e8e93;">Apple ID, iCloud, контент и покупки</div>
+              </div>
+              <div class="pointer-pulse" style="top:14px; right:12px;">
+                <span class="pointer-arrow">👈</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
 
-    <!-- Comparison: СНГ vs США -->
-    <div class="compare-card">
-      <div class="compare-header">
-        <span>⚖️</span> В чём разница и почему именно США?
-      </div>
-      <div class="compare-grid">
-        <div class="comp-col bad">
-          <div class="comp-head">❌ Обычный TikTok в РФ</div>
-          <ul class="comp-list">
-            <li>Монетизация отключена (платят 0 ₽)</li>
-            <li>Нельзя выкладывать новые ролики</li>
-            <li>Рекламодатели не платят авторам</li>
-            <li>Постоянные ошибки и блокировки</li>
-          </ul>
+      <!-- STEP 2 -->
+      <div class="step-card">
+        <div class="step-top">
+          <div class="step-number">2</div>
+          <div class="step-heading-wrap">
+            <div class="step-title">Пролистайте вниз и нажмите «Выйти»</div>
+            <div class="step-desc">В меню профиля пролистайте <strong>в самый низ до конца</strong>. Нажмите красную кнопку <strong>«Выйти»</strong>. На вопрос <i>«Сохранить копию данных на iPhone?»</i> — оставьте включенными все галочки (Контакты, Фото, Safari) и подтвердите «Выйти». Все данные останутся на телефоне!</div>
+          </div>
         </div>
-        <div class="comp-col good">
-          <div class="comp-head">✅ Американский TikTok с нами</div>
-          <ul class="comp-list">
-            <li>Официальная оплата за каждый просмотр</li>
-            <li>Платят в долларах за зрителей из США</li>
-            <li>Мы меняем доллары и платим вам в рублях</li>
-            <li>Выдаем аккаунты, нейросети и обучение</li>
-          </ul>
+
+        <div class="mockup-box">
+          <div class="mockup-badge">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+            Apple ID // Самый низ списка
+          </div>
+          <div class="ios-screen" style="text-align:center; padding:18px 10px; position:relative;">
+            <div style="font-size:12px; color:#636366; margin-bottom:12px;">Устройства и семейный доступ</div>
+            <div style="position:relative; display:inline-block;">
+              <div style="padding:10px 32px; background:#2c2c2e; border-radius:10px; color:#ff453a; font-weight:800; font-size:16px; border:1px solid #3a3a3c;">
+                Выйти
+              </div>
+              <div class="pointer-pulse" style="top:-8px; right:-12px;">
+                <span class="pointer-arrow">👈</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
+
+      <!-- STEP 3 -->
+      <div class="step-card">
+        <div class="step-top">
+          <div class="step-number">3</div>
+          <div class="step-heading-wrap">
+            <div class="step-title">Нажмите «Вход на iPhone» и введите данные аккаунта США</div>
+            <div class="step-desc">Теперь в Настройках вверху нажмите <strong>«Вход на iPhone»</strong>. Скопируйте логин и пароль кнопками ниже, вставьте их и нажмите «Войти».</div>
+          </div>
+        </div>
+
+        <!-- Ready Credentials Card with Countdown Timer -->
+        <div class="acc-card" style="margin: 16px 0 16px; padding: 18px; background: var(--bg-card-sub); border: 1px solid var(--border-active);">
+          
+          <div class="acc-card-top-bar">
+            <div class="acc-badge" style="margin-bottom: 0;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+              </svg>
+              Вход на iPhone
+            </div>
+
+            <!-- Dynamic Countdown Timer -->
+            <div id="acc-timer-wrap" class="acc-timer-badge">
+              <span class="timer-dot"></span>
+              <span class="timer-label">Осталось:</span>
+              <span id="acc-timer-display" class="timer-val">10:00</span>
+            </div>
+          </div>
+
+          <div class="acc-row">
+            <span class="acc-label">Email (Apple ID):</span>
+            <div class="acc-field-wrap">
+              <span class="acc-value" id="val-email" onclick="copyText(currentEmail, this)" style="cursor: pointer;" title="Нажмите, чтобы скопировать">amerax.usa2026@gmail.com</span>
+              <button class="copy-btn" onclick="copyText(currentEmail, this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                Копировать
+              </button>
+            </div>
+          </div>
+
+          <div class="acc-row" style="margin-bottom: 0;">
+            <span class="acc-label">Пароль (Password):</span>
+            <div class="acc-field-wrap">
+              <span class="acc-value" id="val-pass" onclick="copyText(currentPass, this)" style="cursor: pointer;" title="Нажмите, чтобы скопировать">AmeraxTeam2026!</span>
+              <button class="copy-btn" onclick="copyText(currentPass, this)">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                Копировать
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 4 -->
+      <div class="step-card">
+        <div class="step-top">
+          <div class="step-number">4</div>
+          <div class="step-heading-wrap">
+            <div class="step-title">«Защита Apple ID» ➔ «Другие варианты»</div>
+            <div class="step-desc">Если появится окно с предложением улучшить безопасность или привязать номер: нажмите <strong>«Другие варианты»</strong>, затем выберите <strong>«Не улучшать»</strong> (или «Не обновлять»).</div>
+          </div>
+        </div>
+
+        <div class="mockup-box">
+          <div class="mockup-badge">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+            Системное окно Apple ID
+          </div>
+          <div class="ios-screen" style="text-align:center; padding:16px 12px;">
+            <div style="font-size:15px; font-weight:800; color:#fff; margin-bottom:6px;">Защита учетной записи</div>
+            <div style="font-size:11px; color:#8e8e93; margin-bottom:14px;">Двухфакторная аутентификация</div>
+            
+            <div style="display:flex; flex-direction:column; gap:8px;">
+              <div style="padding:10px; background:#2c2c2e; border-radius:10px; color:#636366; font-size:13px; font-weight:600;">
+                Продолжить
+              </div>
+              <div style="position:relative; padding:10px; background:rgba(34,197,94,0.15); border:1px solid rgba(34,197,94,0.4); border-radius:10px; color:#4ade80; font-size:13px; font-weight:800;">
+                Другие варианты ➔ Не улучшать
+                <div class="pointer-pulse" style="top:-8px; right:-10px;">
+                  <span class="pointer-arrow">👈</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="step-alert">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#ef4444" stroke-width="2.5" style="flex-shrink:0;">
+            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+            <line x1="12" y1="9" x2="12" y2="13"></line>
+            <line x1="12" y1="17" x2="12.01" y2="17"></line>
+          </svg>
+          <div><strong>ВАЖНО:</strong> Ни в коем случае НЕ привязывайте свой номер телефона! Если потребуется 6-значный код подтверждения — вернитесь в бота, код выдается мгновенно!</div>
+        </div>
+      </div>
+
+      <!-- STEP 5 -->
+      <div class="step-card">
+        <div class="step-top">
+          <div class="step-number">5</div>
+          <div class="step-heading-wrap">
+            <div class="step-title">Откройте App Store и скачайте TikTok</div>
+            <div class="step-desc">Откройте приложение <strong>App Store</strong> — регион вашего iPhone переключился на США 🇺🇸, геоблокировка полностью снята! Найдите <strong>TikTok</strong> и нажмите <strong>«Загрузить» (Get / ☁️)</strong>.</div>
+          </div>
+        </div>
+
+        <div class="mockup-box">
+          <div class="mockup-badge">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/></svg>
+            App Store USA // Карточка приложения
+          </div>
+          <div class="ios-screen" style="display:flex; align-items:center; justify-content:space-between; position:relative;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <div style="width:48px; height:48px; border-radius:12px; background:#000; border:1px solid #333; display:flex; align-items:center; justify-content:center; font-size:24px;">
+                🎵
+              </div>
+              <div>
+                <div style="font-size:15px; font-weight:800; color:#fff;">TikTok</div>
+                <div style="font-size:11px; color:#8e8e93;">TikTok Pte. Ltd. • 12+</div>
+              </div>
+            </div>
+
+            <!-- Get Button with pulse -->
+            <div style="position:relative;">
+              <div style="padding:6px 18px; background:#0a84ff; border-radius:18px; color:#fff; font-size:13px; font-weight:800; display:flex; align-items:center; gap:4px;">
+                <span>☁️</span> СКАЧАТЬ
+              </div>
+              <div class="pointer-pulse" style="top:-8px; right:-10px;">
+                <span class="pointer-arrow">👈</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 6 -->
+      <div class="step-card">
+        <div class="step-top">
+          <div class="step-number">6</div>
+          <div class="step-heading-wrap">
+            <div class="step-title">Вернитесь в «Настройки» и войдите обратно в свой iCloud</div>
+            <div class="step-desc">Как только скачивание началось — вернитесь в <strong>Настройки ⚙️</strong>, нажмите на профиль вверху, пролистайте вниз и нажмите красную кнопку <strong>«Выйти»</strong>. Затем войдите в свой родной Apple ID!</div>
+          </div>
+        </div>
+
+        <div style="background: rgba(34, 197, 94, 0.08); border: 1px solid rgba(34, 197, 94, 0.25); border-radius: 14px; padding: 12px 14px; margin-top: 12px;">
+          <div style="font-size: 13px; color: #d1d5db; line-height: 1.45;">
+            🎉 <strong>Готово:</strong> Американский TikTok установлен и останется на вашем телефоне навсегда.
+          </div>
+        </div>
+      </div>
+
     </div>
 
     <!-- FAQ Accordion -->
-    <div class="section-title">
-      <span>Ответы на простые вопросы</span>
-      <span class="badge-pill">FAQ</span>
+    <div class="sec-header">
+      <div class="sec-title">Частые вопросы</div>
+      <div class="sec-badge">FAQ</div>
     </div>
 
-    <div class="faq-item open">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <span>Нужно ли знать английский язык?</span>
-        <span>▾</span>
+    <div class="faq-container">
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <span>Не удалятся ли мои фото и контакты при выходе?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+        <div class="faq-a">
+          <strong>Нет, ничего не удалится.</strong> При нажатии «Выйти» из Apple ID система iOS сама спрашивает: <i>«Оставить копию данных на этом iPhone?»</i>. Вы оставляете галочки включенными и нажимаете «Сохранить». Все фото, заметки, контакты и данные приложений остаются на телефоне в целости и сохранности.
+        </div>
       </div>
-      <div class="faq-a">
-        Вообще нет! В обучении мы даем готовые шаблоны и промпты на английском, а нейросети сами генерируют озвучку, текст и картинку — вам нужно просто повторять по шагам.
-      </div>
-    </div>
 
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <span>Нужно ли что-то покупать или платить за вход?</span>
-        <span>▾</span>
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <span>Останется ли TikTok после выхода из аккаунта США?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+        <div class="faq-a">
+          <strong>Да, навсегда.</strong> Как только приложение скачалось на рабочий стол iPhone, оно привязывается к устройству. Вы можете спокойно возвращаться в свой личный профиль — TikTok продолжит открываться и работать без ограничений.
+        </div>
       </div>
-      <div class="faq-a">
-        Ни в коем случае. Никаких платных курсов, подписок или взносов. Аккаунты TikTok, доступ к нейросетям и полное обучение мы выдаем бесплатно. Наша прибыль — это
-        40% с монетизации, которую принесут ваши ролики. Вы зарабатываете — мы зарабатываем.
-      </div>
-    </div>
 
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <span>Куда и как приходят деньги?</span>
-        <span>▾</span>
-      </div>
-      <div class="faq-a">
-        Прямо на вашу банковскую карту любого банка РФ (Сбербанк, Т-Банк, ВТБ, карта МИР по СБП) без комиссий. Или в
-        USDT, если вы пользуетесь криптовалютой.
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <span>Сколько времени нужно уделять?</span>
-        <span>▾</span>
-      </div>
-      <div class="faq-a">
-        Около 20–30 минут в день. Создали нейро-ролики по готовой схеме прямо со своего телефона, загрузили в TikTok — и
-        занимаетесь своими обычными делами.
+      <div class="faq-item" onclick="toggleFaq(this)">
+        <div class="faq-q">
+          <span>Что если запрашивает проверочный код (SMS)?</span>
+          <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+        <div class="faq-a">
+          Сначала нажмите <strong>«Другие варианты» ➔ «Не улучшать»</strong>. Если же код всё равно требуется — вернитесь в Telegram-бота AMERAX и нажмите «Получить код» — система мгновенно выдаст 6-значный код подтверждения.
+        </div>
       </div>
     </div>
 
-    <div class="faq-item">
-      <div class="faq-q" onclick="toggleFaq(this)">
-        <span>А если у меня нет опыта и я не разбираюсь?</span>
-        <span>▾</span>
-      </div>
-      <div class="faq-a">
-        Справится абсолютно каждый — опыт в монтаже или нейросетях не нужен. Мы пошагово обучаем всему с нуля на понятных
-        примерах, а в чате всегда есть куратор, который подскажет, если возникнет вопрос.
-      </div>
-    </div>
-  </div>
-
-  <!-- Bottom Floating Progress Bar (Unlocks on scroll) -->
-  <div class="bottom-bar" id="bottomBar">
-    <button class="progress-btn" id="bottomActionBtn">
-      <div class="btn-layer btn-base">
-        <span class="btn-label" id="btnLabelBase">Ознакомьтесь с условиями ⏳ (0%)</span>
-      </div>
-      <div class="btn-layer btn-fill" id="btnFillLayer" style="clip-path: inset(0 100% 0 0);">
-        <span class="btn-label" id="btnLabelFill">Ознакомьтесь с условиями ⏳ (0%)</span>
-      </div>
-    </button>
   </div>
 
   <script>
-    // ---------------- TELEGRAM WEBAPP INIT ----------------
+    let currentEmail = "amerax.usa2026@gmail.com";
+    let currentPass = "AmeraxTeam2026!";
+    let timerSeconds = 600;
+    let timerInterval = null;
+    let isExpired = false;
+
+    function formatTime(totalSecs) {
+      if (totalSecs <= 0) return "00:00";
+      const m = Math.floor(totalSecs / 60);
+      const s = totalSecs % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    function showExpiredModal() {
+      if (isExpired) return;
+      isExpired = true;
+      if (timerInterval) clearInterval(timerInterval);
+
+      const modal = document.getElementById('expired-modal');
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      const timerEl = document.getElementById('acc-timer-display');
+      if (timerEl) timerEl.textContent = "00:00";
+
+      // Haptic feedback
+      try {
+        if (tg?.HapticFeedback) {
+          tg.HapticFeedback.notificationOccurred('error');
+        }
+      } catch (e) {}
+    }
+
+    function requestNewAccount() {
+      // Динамический bot username из параметров URL (bot=...)
+      const botParam = urlParams.get('bot') || '';
+      const botDeeplink = botParam ? `https://t.me/${botParam}?start=new_icloud` : '';
+
+      try {
+        if (window.Telegram?.WebApp) {
+          if (botDeeplink && tg?.openTelegramLink) {
+            tg.openTelegramLink(botDeeplink);
+            try { tg.close(); } catch (e) {}
+            return;
+          }
+          if (tg?.sendData) {
+            tg.sendData('request_new_apple_id');
+            return;
+          }
+          if (tg?.close) {
+            tg.close();
+            return;
+          }
+        }
+      } catch (e) {}
+
+      if (botDeeplink) {
+        window.location.href = botDeeplink;
+      }
+    }
+
+    function startCountdown(initialSeconds, absoluteEndTimeSec) {
+      if (timerInterval) clearInterval(timerInterval);
+
+      // Если передана абсолютная метка UTC, привязываемся к ней, иначе к clientNow + initialSeconds
+      const clientNow = Math.floor(Date.now() / 1000);
+      const targetEndTime = (absoluteEndTimeSec && absoluteEndTimeSec > 0)
+        ? absoluteEndTimeSec
+        : (clientNow + initialSeconds);
+
+      function updateTimer() {
+        const now = Math.floor(Date.now() / 1000);
+        timerSeconds = Math.max(0, targetEndTime - now);
+
+        const timerEl = document.getElementById('acc-timer-display');
+        const timerWrap = document.getElementById('acc-timer-wrap');
+
+        if (timerEl) {
+          timerEl.textContent = formatTime(timerSeconds);
+        }
+
+        if (timerSeconds <= 60 && timerWrap && !timerWrap.classList.contains('warning')) {
+          timerWrap.classList.add('warning');
+          try {
+            if (tg?.HapticFeedback) {
+              tg.HapticFeedback.impactOccurred('medium');
+            }
+          } catch (e) {}
+        }
+
+        if (timerSeconds <= 0) {
+          clearInterval(timerInterval);
+          showExpiredModal();
+        }
+      }
+
+      updateTimer();
+      timerInterval = setInterval(updateTimer, 1000);
+
+      // Пересинхронизация при разблокировке телефона или возврате во вкладку
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && !isExpired) {
+          updateTimer();
+        }
+      });
+    }
+
+    function initCredentialsFromUrl() {
+      try {
+        const urlParams = new URLSearchParams(window.location.search);
+        let email = urlParams.get('email') || urlParams.get('login') || urlParams.get('mail');
+        let pass = urlParams.get('pass') || urlParams.get('password') || urlParams.get('pwd');
+        let expParam = urlParams.get('exp') || urlParams.get('expire') || urlParams.get('expires');
+        let tsParam = urlParams.get('ts') || urlParams.get('server_time') || urlParams.get('created');
+        let timeParam = urlParams.get('time') || urlParams.get('seconds') || urlParams.get('timer') || urlParams.get('ttl') || urlParams.get('left');
+
+        if (!email || !pass || (!expParam && !timeParam)) {
+          if (window.location.hash && window.location.hash.length > 1) {
+            const hashStr = window.location.hash.substring(1).replace(/^\?/, '');
+            const hashParams = new URLSearchParams(hashStr);
+            email = email || hashParams.get('email') || hashParams.get('login');
+            pass = pass || hashParams.get('pass') || hashParams.get('password');
+            expParam = expParam || hashParams.get('exp') || hashParams.get('expire') || hashParams.get('expires');
+            tsParam = tsParam || hashParams.get('ts') || hashParams.get('server_time') || hashParams.get('created');
+            timeParam = timeParam || hashParams.get('time') || hashParams.get('seconds') || hashParams.get('timer') || hashParams.get('ttl') || hashParams.get('left');
+          }
+        }
+
+        if (email) {
+          currentEmail = decodeURIComponent(email.trim());
+          const elEmail = document.getElementById('val-email');
+          if (elEmail) elEmail.textContent = currentEmail;
+        }
+        if (pass) {
+          currentPass = decodeURIComponent(pass.trim());
+          const elPass = document.getElementById('val-pass');
+          if (elPass) elPass.textContent = currentPass;
+        }
+
+        // --- ВЫЧИСЛЕНИЕ РЕАЛЬНОГО ВРЕМЕНИ (UTC, НЕ ЗАВИСИТ ОТ ЧАСОВОГО ПОЯСА) ---
+        // Date.now() возвращает всемирные миллисекунды UTC в любой точке мира
+        const clientNow = Math.floor(Date.now() / 1000);
+        const expTs = expParam ? parseInt(expParam, 10) : 0;
+        const genTs = tsParam ? parseInt(tsParam, 10) : 0;
+        let parsedTime = parseInt(timeParam, 10);
+
+        let remainingSeconds = 600;
+        let absoluteEnd = 0;
+
+        if (expTs > 0) {
+          // Если есть абсолютный таймштамп окончания:
+          let calculated = expTs - clientNow;
+
+          // Защита от сдвига часов на устройстве пользователя:
+          if (genTs > 0) {
+            if (clientNow < genTs) {
+              // Часы отстают от сервера: берем честный остаток на момент создания
+              calculated = Math.max(0, expTs - genTs);
+              absoluteEnd = clientNow + calculated;
+            } else {
+              absoluteEnd = expTs;
+            }
+          } else {
+            absoluteEnd = expTs;
+          }
+
+          remainingSeconds = calculated;
+        } else if (!isNaN(parsedTime) && parsedTime > 0) {
+          remainingSeconds = parsedTime;
+          absoluteEnd = clientNow + remainingSeconds;
+        }
+
+        if (isNaN(remainingSeconds)) {
+          remainingSeconds = 600;
+        }
+
+        startCountdown(remainingSeconds, absoluteEnd);
+      } catch (e) {
+        console.error("Ошибка парсинга параметров аккаунта:", e);
+      }
+    }
+
+    // Unclosable modal protection: intercept Escape
+    window.addEventListener('keydown', (e) => {
+      if (isExpired && (e.key === 'Escape' || e.keyCode === 27)) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+    }, true);
+
+    initCredentialsFromUrl();
+
+    // Telegram WebApp Initialization
     const tg = window.Telegram?.WebApp;
     if (tg) {
+      tg.ready();
+      tg.expand();
       try {
-        tg.expand();
-        tg.ready();
-        if (tg.setHeaderColor) tg.setHeaderColor('#09090b');
-        if (tg.setBackgroundColor) tg.setBackgroundColor('#09090b');
-      } catch (e) {
-        console.warn(e);
-      }
-    }
-
-    // ---------------- ACCESS GATE (IPHONE ONLY & NO UA IP) ----------------
-    let accessBlocked = false;
-    let accessGranted = false;
-
-    function checkIsIPhone() {
-      const ua = navigator.userAgent || '';
-      const plat = navigator.platform || '';
-      const tgPlatform = (tg && tg.platform) ? String(tg.platform).toLowerCase() : '';
-
-      const hasIphoneUA = /iPhone/i.test(ua);
-      const hasForbiddenUA = /Android|iPad|Windows|Macintosh|CrOS|IEMobile|Opera Mini/i.test(ua);
-      const hasForbiddenPlatform = /Win|Mac|Linux|Android|iPad/i.test(plat);
-      const hasForbiddenTgPlatform = tgPlatform && tgPlatform !== 'ios' && tgPlatform !== 'unknown';
-
-      return hasIphoneUA && !hasForbiddenUA && !hasForbiddenPlatform && !hasForbiddenTgPlatform;
-    }
-
-    function firstResolved(promises) {
-      return new Promise((resolve, reject) => {
-        let rejectedCount = 0;
-        const total = promises.length;
-        if (!total) return reject(new Error('No promises'));
-        let settled = false;
-        promises.forEach(p => {
-          Promise.resolve(p).then(
-            val => {
-              if (!settled) {
-                settled = true;
-                resolve(val);
-              }
-            },
-            () => {
-              rejectedCount++;
-              if (rejectedCount >= total && !settled) {
-                reject(new Error('All geo providers failed'));
-              }
-            }
-          );
-        });
-      });
-    }
-
-    async function detectGeoInfo() {
-      const providers = [
-        {
-          url: 'https://api.country.is/',
-          parse: d => ({ country: (d.country || '').toUpperCase(), ip: d.ip || '' })
-        },
-        {
-          url: 'https://get.geojs.io/v1/ip/country.json',
-          parse: d => ({ country: (d.country || d.country_3 || '').toUpperCase(), ip: d.ip || '' })
-        },
-        {
-          url: 'https://ipwho.is/',
-          parse: d => ({ country: (d.country_code || '').toUpperCase(), ip: d.ip || '' })
-        },
-        {
-          url: 'https://freeipapi.com/api/json',
-          parse: d => ({ country: (d.countryCode || '').toUpperCase(), ip: d.ipAddress || '' })
-        }
-      ];
-
-      const requests = providers.map(p => {
-        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = ctrl ? setTimeout(() => ctrl.abort(), 3500) : null;
-        return fetch(p.url, { signal: ctrl ? ctrl.signal : undefined, cache: 'no-store' })
-          .then(r => {
-            if (timer) clearTimeout(timer);
-            if (!r.ok) throw new Error('HTTP ' + r.status);
-            return r.json();
-          })
-          .then(data => {
-            const parsed = p.parse(data);
-            if (!parsed.country) throw new Error('No country');
-            return parsed;
-          })
-          .catch(err => {
-            if (timer) clearTimeout(timer);
-            throw err;
-          });
-      });
-
-      try {
-        return await firstResolved(requests);
-      } catch (e) {
-        return { country: '', ip: '' };
-      }
-    }
-
-    function notifyBotBlocked(reason, extra = {}) {
-      try {
-        const urlParams = new URLSearchParams(window.location.search);
-        const relay = urlParams.get('relay') || '';
-        const uid = urlParams.get('uid') || (tg?.initDataUnsafe?.user?.id ? String(tg.initDataUnsafe.user.id) : '');
-        const sig = urlParams.get('sig') || '';
-        const initData = (tg && tg.initData) ? tg.initData : '';
-
-        if (!relay || (!uid && !initData)) return;
-
-        const payload = JSON.stringify({
-          type: 'access_blocked',
-          uid: uid,
-          sig: sig,
-          initData: initData,
-          reason: reason,
-          country: extra.country || '',
-          ip: extra.ip || '',
-          platform: (tg && tg.platform) ? tg.platform : (navigator.platform || ''),
-          ua: (navigator.userAgent || '').slice(0, 180),
-          ts: Math.floor(Date.now() / 1000)
-        });
-
-        fetch('https://ntfy.sh/' + encodeURIComponent(relay), {
-          method: 'POST',
-          body: payload,
-          keepalive: true
-        }).catch(() => {});
+        tg.enableClosingConfirmation();
       } catch (e) {}
     }
 
-    function enforceBlockedScreen(reason, extra = {}, sendReport = true) {
-      if (accessBlocked) return;
-      accessBlocked = true;
-
-      if (sendReport) {
-        notifyBotBlocked(reason, extra);
-      }
-
-      try { localStorage.removeItem('amerax_unlocked'); } catch (e) {}
-
-      ['.app-wrapper', '#bottomBar', '#preloader'].forEach(sel => {
-        const el = document.querySelector(sel);
-        if (el) el.remove();
-      });
-
-      document.body.classList.remove('access-gate-pending');
-      document.body.style.overflow = 'hidden';
-
-      const screen = document.getElementById('accessBlockedScreen');
-      if (screen) screen.style.display = 'flex';
-
-      try {
-        if (tg?.MainButton) tg.MainButton.hide();
-        if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('error');
-      } catch (e) {}
-    }
-
-    function grantAccessAndReveal() {
-      if (accessBlocked || accessGranted) return;
-      accessGranted = true;
-      document.body.classList.remove('access-gate-pending');
+    // Preloader Animation
+    window.addEventListener('load', () => {
+      const fill = document.getElementById('preloader-fill');
       const preloader = document.getElementById('preloader');
-      if (preloader) preloader.classList.add('fade-out');
-      try {
-        if (localStorage.getItem('amerax_unlocked') === 'true') {
-          unlockButton(false);
-        }
-      } catch (e) {}
-      checkScroll();
-    }
-
-    const accessGatePromise = (async () => {
-      const urlParams = new URLSearchParams(window.location.search);
-      if (urlParams.get('blocked') === '1') {
-        enforceBlockedScreen('already_blocked', {}, false);
-        return false;
-      }
-
-      if (!checkIsIPhone()) {
-        enforceBlockedScreen('not_iphone', {}, true);
-        return false;
-      }
-
-      const geo = await detectGeoInfo();
-      if (geo.country === 'UA' || geo.country === 'UKR') {
-        enforceBlockedScreen('ua_ip', geo, true);
-        return false;
-      }
-
-      return true;
-    })();
-
-    // ---------------- PRELOADER SCRIPT ----------------
-    window.addEventListener('DOMContentLoaded', () => {
-      const fill = document.getElementById('preloaderFill');
       let progress = 0;
-
       const interval = setInterval(() => {
-        if (accessBlocked) {
-          clearInterval(interval);
-          return;
-        }
-        progress += Math.floor(Math.random() * 18) + 12;
-        if (progress > 100) progress = 100;
+        progress += 25;
         if (fill) fill.style.width = progress + '%';
-
         if (progress >= 100) {
           clearInterval(interval);
-          setTimeout(async () => {
-            const ok = await accessGatePromise;
-            if (ok && !accessBlocked) {
-              grantAccessAndReveal();
-            }
-          }, 300);
+          setTimeout(() => {
+            if (preloader) preloader.classList.add('fade-out');
+          }, 250);
         }
-      }, 70);
+      }, 50);
     });
 
-    // ---------------- CALCULATOR LOGIC ----------------
-    const viewsSlider = document.getElementById('viewsSlider');
-    const calcViewsText = document.getElementById('calcViewsText');
-    const resDailyVal = document.getElementById('resDailyVal');
-    const resMonthlyVal = document.getElementById('resMonthlyVal');
-    const resWorkerProfitUsd = document.getElementById('resWorkerProfitUsd');
-    const resWorkerProfitRub = document.getElementById('resWorkerProfitRub');
+    // Copy to clipboard with toast and haptic feedback
+    function copyText(text, btnElement) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text);
+      } else {
+        const input = document.createElement('input');
+        input.value = text;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+      }
 
-    let currentVideosPerDay = 5;
-    const US_RPM = 0.55; // $0.55 per 1000 views
-    const USD_TO_RUB = 96.0;
-
-    function formatNumber(num) {
-      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ");
-    }
-
-    function calculateProfit() {
-      const views = parseInt(viewsSlider.value, 10);
-      calcViewsText.innerText = formatNumber(views) + " 👁";
-
-      // Total daily pool in USD
-      const totalDailyViews = views * currentVideosPerDay;
-      const dailyPoolUsd = (totalDailyViews / 1000) * US_RPM;
-      const monthlyPoolUsd = dailyPoolUsd * 30;
-
-      // Worker gets 60%
-      const workerMonthlyUsd = monthlyPoolUsd * 0.60;
-      const workerMonthlyRub = Math.round(workerMonthlyUsd * USD_TO_RUB);
-      const dailyPoolRub = Math.round(dailyPoolUsd * USD_TO_RUB);
-      const monthlyPoolRub = Math.round(monthlyPoolUsd * USD_TO_RUB);
-
-      resDailyVal.innerText = "$" + dailyPoolUsd.toFixed(1) + " (≈" + formatNumber(dailyPoolRub) + " ₽)";
-      resMonthlyVal.innerText = "$" + formatNumber(Math.round(monthlyPoolUsd)) + " (≈" + formatNumber(monthlyPoolRub) + " ₽)";
-      resWorkerProfitRub.innerText = "≈ " + formatNumber(workerMonthlyRub) + " ₽";
-      resWorkerProfitUsd.innerText = "или $" + formatNumber(Math.round(workerMonthlyUsd)) + " чистыми на карту любого банка";
-    }
-
-    viewsSlider.addEventListener('input', calculateProfit);
-
-    function setVidsCount(cnt) {
-      currentVideosPerDay = cnt;
-      document.querySelectorAll('.vchip').forEach(el => el.classList.remove('active'));
-      event.target.classList.add('active');
-      const vText = document.getElementById('calcVidsText');
-      if (vText) vText.innerText = cnt >= 20 ? "20+ роликов" : (cnt + " роликов");
-      if (tg?.HapticFeedback) tg.HapticFeedback.selectionChanged();
-      calculateProfit();
-    }
-
-    // Init initial calc values
-    calculateProfit();
-
-    // ---------------- FAQ ACCORDION ----------------
-    function toggleFaq(el) {
-      const item = el.parentElement;
-      item.classList.toggle('open');
-      if (tg?.HapticFeedback) tg.HapticFeedback.selectionChanged();
-    }
-
-    // ---------------- SCROLL PROGRESS & UNLOCK ----------------
-    let isUnlocked = false;
-    let maxPercent = 0;
-
-    function unlockButton(triggerHaptic = true) {
-      if (accessBlocked || !accessGranted || isUnlocked) return;
-      isUnlocked = true;
+      // Haptic feedback
       try {
-        localStorage.setItem('amerax_unlocked', 'true');
+        if (tg?.HapticFeedback) {
+          tg.HapticFeedback.notificationOccurred('success');
+        }
       } catch (e) {}
 
-      const bottomBtn = document.getElementById('bottomActionBtn');
-      if (bottomBtn) bottomBtn.classList.add('active');
-
-      const fillLayer = document.getElementById('btnFillLayer');
-      if (fillLayer) {
-        fillLayer.style.clipPath = 'inset(0 0% 0 0)';
+      // Toast
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      if (toast) {
+        toastText.textContent = 'Скопировано: ' + text;
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 2200);
       }
 
-      const finalStr = "🚀 Получить доступ и обучение 🔓";
-      const baseLabel = document.getElementById('btnLabelBase');
-      const fillLabel = document.getElementById('btnLabelFill');
-      if (baseLabel) baseLabel.innerText = finalStr;
-      if (fillLabel) fillLabel.innerText = finalStr;
-
-      window.removeEventListener('scroll', checkScroll);
-      window.removeEventListener('resize', checkScroll);
-
-      if (triggerHaptic && tg?.HapticFeedback) {
-        tg.HapticFeedback.notificationOccurred('success');
-      }
-    }
-
-    function checkScroll() {
-      if (accessBlocked || !accessGranted || isUnlocked) return;
-
-      const scrollHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight || 0);
-      const clientHeight = window.innerHeight || document.documentElement.clientHeight || 0;
-      const scrollTotal = scrollHeight - clientHeight;
-      const scrolled = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
-      let percent = 0;
-
-      if (scrollTotal > 0) {
-        percent = (scrolled / scrollTotal) * 100;
-      }
-
-      // Snap to 100% when user reaches 85% or within 120px of bottom
-      if (percent >= 85 || (clientHeight + scrolled) >= scrollHeight - 120) {
-        percent = 100;
-      } else {
-        percent = Math.min(Math.max(percent, 0), 100);
-      }
-
-      // Progress only moves forward, never rolls back when scrolling up
-      if (percent > maxPercent) {
-        maxPercent = percent;
-      }
-
-      const fillLayer = document.getElementById('btnFillLayer');
-      if (fillLayer) {
-        fillLayer.style.clipPath = `inset(0 ${100 - maxPercent}% 0 0)`;
-      }
-
-      const baseLabel = document.getElementById('btnLabelBase');
-      const fillLabel = document.getElementById('btnLabelFill');
-
-      if (maxPercent < 100) {
-        const pStr = `Ознакомьтесь с условиями ⏳ (${Math.round(maxPercent)}%)`;
-        if (baseLabel) baseLabel.innerText = pStr;
-        if (fillLabel) fillLabel.innerText = pStr;
-      } else {
-        unlockButton(true);
+      // Button state
+      if (btnElement) {
+        const origText = btnElement.innerHTML;
+        btnElement.classList.add('copied');
+        btnElement.innerHTML = `✓ Скопировано`;
+        setTimeout(() => {
+          btnElement.classList.remove('copied');
+          btnElement.innerHTML = origText;
+        }, 1800);
       }
     }
 
-    window.addEventListener('scroll', checkScroll, { passive: true });
-    window.addEventListener('resize', checkScroll, { passive: true });
-
-    // Bottom Action Button Click
-    const bottomBtn = document.getElementById('bottomActionBtn');
-    if (bottomBtn) {
-      bottomBtn.addEventListener('click', () => {
-        if (!isUnlocked) {
-          if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('warning');
-          // Smooth scroll to bottom and immediately unlock
-          window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
-          setTimeout(() => {
-            unlockButton(true);
-          }, 250);
-          return;
+    // Toggle FAQ
+    function toggleFaq(element) {
+      try {
+        if (tg?.HapticFeedback) {
+          tg.HapticFeedback.impactOccurred('light');
         }
-
-        if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('heavy');
-
-        // Return to bot and unlock full worker access
-        const urlParams = new URLSearchParams(window.location.search);
-        const targetBot = urlParams.get('main_bot') || urlParams.get('bot') || '';
-        const returnUrl = targetBot ? `https://t.me/${targetBot}?start=instructed` : '';
-
-        if (tg && tg.openTelegramLink && returnUrl) {
-          tg.openTelegramLink(returnUrl);
-          setTimeout(() => tg.close(), 120);
-        } else if (tg && tg.close) {
-          if (tg.sendData) {
-            try { tg.sendData('guide_completed'); } catch (e) {}
-          }
-          tg.close();
-        } else if (returnUrl) {
-          window.location.href = returnUrl;
-        }
-      });
+      } catch (e) {}
+      element.classList.toggle('active');
     }
+
+    // Finish and close back to bot
+    function finishAndClose() {
+      try {
+        if (tg?.HapticFeedback) {
+          tg.HapticFeedback.notificationOccurred('success');
+        }
+      } catch (e) {}
+
+      if (tg) {
+        // Send data to bot to trigger Step 3
+        try {
+          tg.sendData('tiktok_installed');
+        } catch (e) {}
+        tg.close();
+      } else {
+        alert('Отлично! Теперь возвращайтесь в Telegram-бота и жмите «Продолжить».');
+      }
+    }
+
+    function closeWebApp() {
+      if (tg) {
+        tg.close();
+      }
+    }
+
+    // ---------------- INTRO STARTUP WARNING MODAL ----------------
+    function initIntroModal() {
+      const modal = document.getElementById('introSheet');
+      const overlay = document.getElementById('introOverlay');
+      const content = document.querySelector('.app-wrapper');
+      const btn = document.getElementById('introSheetBtn');
+
+      if (!modal || !overlay || !btn) return;
+
+      setTimeout(() => {
+        modal.classList.add('show');
+        overlay.classList.add('show');
+        if (content) content.classList.add('blurred');
+        document.body.style.overflow = 'hidden';
+      }, 350);
+
+      let timeLeft = 5;
+      const timer = setInterval(() => {
+        timeLeft--;
+        if (timeLeft > 0) {
+          btn.innerHTML = `Ожидание <span class="intro-timer-red">(${timeLeft})</span>`;
+        } else {
+          clearInterval(timer);
+          btn.innerText = "Я понял, продолжить";
+          btn.classList.remove('disabled');
+
+          btn.onclick = () => {
+            modal.classList.remove('show');
+            overlay.classList.remove('show');
+            if (content) content.classList.remove('blurred');
+            document.body.style.overflow = '';
+
+            try {
+              if (window.Telegram?.WebApp?.HapticFeedback) {
+                window.Telegram.WebApp.HapticFeedback.notificationOccurred('success');
+              }
+            } catch (e) {}
+          };
+        }
+      }, 1000);
+    }
+
+    window.addEventListener('load', initIntroModal);
   </script>
 </body>
 
