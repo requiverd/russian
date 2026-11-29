@@ -830,65 +830,30 @@
     }
 
     .progress-btn {
-      position: relative;
       width: 100%;
       max-width: 520px;
       height: 54px;
       border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      background: rgba(255, 255, 255, 0.05);
-      cursor: not-allowed;
-      overflow: hidden;
-      padding: 0;
-      transition: box-shadow 0.3s ease, border-color 0.3s ease, transform 0.15s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .progress-btn.active {
-      cursor: pointer;
-      border-color: var(--accent);
-      box-shadow: 0 4px 25px rgba(255, 87, 34, 0.45);
-    }
-
-    .progress-btn.active:active {
-      transform: scale(0.98);
-    }
-
-    .btn-layer {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-    }
-
-    .btn-base {
-      z-index: 1;
-      background: transparent;
-      color: #71717a;
-      font-weight: 700;
-      font-size: 14px;
-      letter-spacing: -0.2px;
-    }
-
-    .btn-fill {
-      z-index: 2;
+      border: 1px solid var(--accent);
       background: linear-gradient(90deg, #ff5722 0%, #ff7043 100%);
       color: #ffffff;
+      font-family: inherit;
       font-weight: 800;
       font-size: 14px;
       letter-spacing: -0.2px;
-      will-change: clip-path;
-      transition: clip-path 0.08s ease-out;
-      overflow: hidden;
-      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.4);
-    }
-
-    .btn-label {
       display: flex;
       align-items: center;
+      justify-content: center;
       gap: 7px;
+      cursor: pointer;
+      padding: 0 16px;
+      box-shadow: 0 4px 25px rgba(255, 87, 34, 0.45), inset 0 2px 4px rgba(255, 255, 255, 0.35);
+      transition: box-shadow 0.2s ease, transform 0.15s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .progress-btn:active {
+      transform: scale(0.98);
     }
 
     /* ---------------- ACCESS BLOCKED SCREEN & GATE ---------------- */
@@ -1307,13 +1272,8 @@
 
   <!-- Bottom Action Bar -->
   <div class="bottom-bar" id="bottomBar">
-    <button class="progress-btn active" id="bottomActionBtn">
-      <div class="btn-layer btn-base">
-        <span class="btn-label" id="btnLabelBase">🚀 Получить доступ и обучение 🔓</span>
-      </div>
-      <div class="btn-layer btn-fill" id="btnFillLayer" style="clip-path: inset(0 0% 0 0);">
-        <span class="btn-label" id="btnLabelFill">🚀 Получить доступ и обучение 🔓</span>
-      </div>
+    <button class="progress-btn" id="bottomActionBtn">
+      🚀 Получить доступ и обучение 🔓
     </button>
   </div>
 
