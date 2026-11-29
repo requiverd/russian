@@ -1305,17 +1305,12 @@
     </div>
   </div>
 
-  <!-- Bottom Floating Progress Bar (Unlocks on scroll) -->
   <!-- Bottom Action Bar -->
   <div class="bottom-bar" id="bottomBar">
-    <button class="progress-btn" id="bottomActionBtn">
     <button class="progress-btn active" id="bottomActionBtn">
       <div class="btn-layer btn-base">
-        <span class="btn-label" id="btnLabelBase">Ознакомьтесь с условиями ⏳ (0%)</span>
         <span class="btn-label" id="btnLabelBase">🚀 Получить доступ и обучение 🔓</span>
       </div>
-      <div class="btn-layer btn-fill" id="btnFillLayer" style="clip-path: inset(0 100% 0 0);">
-        <span class="btn-label" id="btnLabelFill">Ознакомьтесь с условиями ⏳ (0%)</span>
       <div class="btn-layer btn-fill" id="btnFillLayer" style="clip-path: inset(0 0% 0 0);">
         <span class="btn-label" id="btnLabelFill">🚀 Получить доступ и обучение 🔓</span>
       </div>
@@ -1498,12 +1493,6 @@
       document.body.classList.remove('access-gate-pending');
       const preloader = document.getElementById('preloader');
       if (preloader) preloader.classList.add('fade-out');
-      try {
-        if (localStorage.getItem('amerax_unlocked') === 'true') {
-          unlockButton(false);
-        }
-      } catch (e) {}
-      checkScroll();
     }
 
     const accessGatePromise = (async () => {
@@ -1514,7 +1503,6 @@
       }
 
       if (!checkIsIPhone()) {
-        enforceBlockedScreen('not_iphone', {}, true);
         enforceBlockedScreen('not_iphone', {}, false);
         detectGeoInfo().then(geo => {
           _lastGeoInfo = geo || { country: '', ip: '' };
@@ -1624,98 +1612,10 @@
       if (tg?.HapticFeedback) tg.HapticFeedback.selectionChanged();
     }
 
-    // ---------------- SCROLL PROGRESS & UNLOCK ----------------
-    let isUnlocked = false;
-    let maxPercent = 0;
-
-    function unlockButton(triggerHaptic = true) {
-      if (accessBlocked || !accessGranted || isUnlocked) return;
-      isUnlocked = true;
-      try {
-        localStorage.setItem('amerax_unlocked', 'true');
-      } catch (e) {}
-
-      const bottomBtn = document.getElementById('bottomActionBtn');
-      if (bottomBtn) bottomBtn.classList.add('active');
-
-      const fillLayer = document.getElementById('btnFillLayer');
-      if (fillLayer) {
-        fillLayer.style.clipPath = 'inset(0 0% 0 0)';
-      }
-
-      const finalStr = "🚀 Получить доступ и обучение 🔓";
-      const baseLabel = document.getElementById('btnLabelBase');
-      const fillLabel = document.getElementById('btnLabelFill');
-      if (baseLabel) baseLabel.innerText = finalStr;
-      if (fillLabel) fillLabel.innerText = finalStr;
-
-      window.removeEventListener('scroll', checkScroll);
-      window.removeEventListener('resize', checkScroll);
-
-      if (triggerHaptic && tg?.HapticFeedback) {
-        tg.HapticFeedback.notificationOccurred('success');
-      }
-    }
-
-    function checkScroll() {
-      if (accessBlocked || !accessGranted || isUnlocked) return;
-
-      const scrollHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight || 0);
-      const clientHeight = window.innerHeight || document.documentElement.clientHeight || 0;
-      const scrollTotal = scrollHeight - clientHeight;
-      const scrolled = window.scrollY || window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
-      let percent = 0;
-
-      if (scrollTotal > 0) {
-        percent = (scrolled / scrollTotal) * 100;
-      }
-
-      // Snap to 100% when user reaches 85% or within 120px of bottom
-      if (percent >= 85 || (clientHeight + scrolled) >= scrollHeight - 120) {
-        percent = 100;
-      } else {
-        percent = Math.min(Math.max(percent, 0), 100);
-      }
-
-      // Progress only moves forward, never rolls back when scrolling up
-      if (percent > maxPercent) {
-        maxPercent = percent;
-      }
-
-      const fillLayer = document.getElementById('btnFillLayer');
-      if (fillLayer) {
-        fillLayer.style.clipPath = `inset(0 ${100 - maxPercent}% 0 0)`;
-      }
-
-      const baseLabel = document.getElementById('btnLabelBase');
-      const fillLabel = document.getElementById('btnLabelFill');
-
-      if (maxPercent < 100) {
-        const pStr = `Ознакомьтесь с условиями ⏳ (${Math.round(maxPercent)}%)`;
-        if (baseLabel) baseLabel.innerText = pStr;
-        if (fillLabel) fillLabel.innerText = pStr;
-      } else {
-        unlockButton(true);
-      }
-    }
-
-    window.addEventListener('scroll', checkScroll, { passive: true });
-    window.addEventListener('resize', checkScroll, { passive: true });
-
-    // Bottom Action Button Click
     // ---------------- BOTTOM ACTION BUTTON (NO SCROLL LOCK) ----------------
     const bottomBtn = document.getElementById('bottomActionBtn');
     if (bottomBtn) {
       bottomBtn.addEventListener('click', () => {
-        if (!isUnlocked) {
-          if (tg?.HapticFeedback) tg.HapticFeedback.notificationOccurred('warning');
-          // Smooth scroll to bottom and immediately unlock
-          window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'smooth' });
-          setTimeout(() => {
-            unlockButton(true);
-          }, 250);
-          return;
-        }
         if (accessBlocked || !accessGranted) return;
 
         if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('heavy');
@@ -1724,7 +1624,6 @@
           _manualOpenSent = sendRelayEvent('manual_opened', _lastGeoInfo);
         }
 
-        // Return to bot and unlock full worker access
         // Return to bot and advance to Step 2
         const urlParams = new URLSearchParams(window.location.search);
         const targetBot = urlParams.get('main_bot') || urlParams.get('bot') || '';
