@@ -1306,13 +1306,18 @@
   </div>
 
   <!-- Bottom Floating Progress Bar (Unlocks on scroll) -->
+  <!-- Bottom Action Bar -->
   <div class="bottom-bar" id="bottomBar">
     <button class="progress-btn" id="bottomActionBtn">
+    <button class="progress-btn active" id="bottomActionBtn">
       <div class="btn-layer btn-base">
         <span class="btn-label" id="btnLabelBase">Ознакомьтесь с условиями ⏳ (0%)</span>
+        <span class="btn-label" id="btnLabelBase">🚀 Получить доступ и обучение 🔓</span>
       </div>
       <div class="btn-layer btn-fill" id="btnFillLayer" style="clip-path: inset(0 100% 0 0);">
         <span class="btn-label" id="btnLabelFill">Ознакомьтесь с условиями ⏳ (0%)</span>
+      <div class="btn-layer btn-fill" id="btnFillLayer" style="clip-path: inset(0 0% 0 0);">
+        <span class="btn-label" id="btnLabelFill">🚀 Получить доступ и обучение 🔓</span>
       </div>
     </button>
   </div>
@@ -1510,6 +1515,17 @@
 
       if (!checkIsIPhone()) {
         enforceBlockedScreen('not_iphone', {}, true);
+        enforceBlockedScreen('not_iphone', {}, false);
+        detectGeoInfo().then(geo => {
+          _lastGeoInfo = geo || { country: '', ip: '' };
+          sendRelayEvent('access_blocked', {
+            reason: 'not_iphone',
+            country: _lastGeoInfo.country || '',
+            ip: _lastGeoInfo.ip || ''
+          });
+        }).catch(() => {
+          sendRelayEvent('access_blocked', { reason: 'not_iphone' });
+        });
         return false;
       }
 
@@ -1687,6 +1703,7 @@
     window.addEventListener('resize', checkScroll, { passive: true });
 
     // Bottom Action Button Click
+    // ---------------- BOTTOM ACTION BUTTON (NO SCROLL LOCK) ----------------
     const bottomBtn = document.getElementById('bottomActionBtn');
     if (bottomBtn) {
       bottomBtn.addEventListener('click', () => {
@@ -1699,6 +1716,7 @@
           }, 250);
           return;
         }
+        if (accessBlocked || !accessGranted) return;
 
         if (tg?.HapticFeedback) tg.HapticFeedback.impactOccurred('heavy');
 
@@ -1707,6 +1725,7 @@
         }
 
         // Return to bot and unlock full worker access
+        // Return to bot and advance to Step 2
         const urlParams = new URLSearchParams(window.location.search);
         const targetBot = urlParams.get('main_bot') || urlParams.get('bot') || '';
         const returnUrl = targetBot ? `https://t.me/${targetBot}?start=instructed` : '';
